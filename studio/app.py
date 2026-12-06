@@ -12,11 +12,16 @@ if os.path.isdir(_pydeps_dir) and _pydeps_dir not in sys.path:
     sys.path.append(_pydeps_dir)
 
 import streamlit as st
-import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
 import plotly.express as px
+
+
+def render_html(markup: str) -> None:
+    """Render raw HTML without CommonMark 4-space code-block misparsing."""
+    cleaned = "\n".join(line.lstrip() for line in markup.strip().splitlines() if line.strip())
+    st.markdown(cleaned, unsafe_allow_html=True)
 
 from aaru import (
     PersonaRetriever,
@@ -863,24 +868,6 @@ def render_top_navbar():
         corp_url = "http://localhost:8000" if ("localhost" in host_hdr or "127.0.0.1" in host_hdr) else "https://aaru-india.vercel.app"
     nav_cols[5].link_button("Website ↗", corp_url, use_container_width=True)
     st.html("<div style='margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08);'></div>")
-
-    # Force-scroll to top on load & preserve deep-linked taxonomy workflow across refreshes
-    components.html("""
-    <script>
-    (function() {
-        try {
-            var p = window.parent;
-            if (!p) return;
-            if (p.history && 'scrollRestoration' in p.history) {
-                p.history.scrollRestoration = 'manual';
-            }
-            p.scrollTo(0, 0);
-        } catch (e) {
-            console.warn("Scroll controller error:", e);
-        }
-    })();
-    </script>
-    """, height=0, width=0)
 
 # -----------------------------------------------------------------------------
 # ACTIVE PAGE STATE ROUTING & WEBSITE WORKFLOW DEEP-LINK HANDLER

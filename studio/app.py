@@ -973,73 +973,69 @@ nav_choice = st.session_state["nav_radio"]
 # 0. HOME & PLATFORM OVERVIEW RENDERER
 # -----------------------------------------------------------------------------
 def render_home_page():
-    # Single-Viewport Video Hero Stage (Prompts 1 + 2 Visual Architecture with 100% Real AARU Copy)
+    # Single-Viewport Video Hero Stage (flush-left HTML so CommonMark never wraps nested divs as code blocks)
     st.markdown("""
-    <div class="aaru-hero-stage">
-        <video class="aaru-hero-video" autoplay muted loop playsinline aria-hidden="true">
-            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4" type="video/mp4">
-        </video>
-
-        <div class="aaru-hero-top-row">
-            <div class="aaru-badge-pop">
-                <svg class="aaru-badge-star" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-                    <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
-                </svg>
-                <span>Operational AI Market Intelligence</span>
-            </div>
-
-            <div class="aaru-trust-row">
-                <span class="aaru-trust-ring"><span class="aaru-trust-inner">2T</span></span>
-                <span class="aaru-trust-ring"><span class="aaru-trust-inner">DB</span></span>
-                <span class="aaru-trust-ring"><span class="aaru-trust-inner">AI</span></span>
-                <span class="aaru-trust-pill">14.7 Million Synthetic Indian Personas</span>
-            </div>
-        </div>
-
-        <div class="aaru-hero-center">
-            <h1 class="aaru-hero-h1">
-                <span class="aaru-headline-line">Universal AI Market Intelligence</span>
-                <span class="aaru-headline-line">&amp; <em>Consumer Cognition</em> Simulation</span>
-            </h1>
-            <p class="aaru-hero-lede">
-                Replace months of costly, biased survey research with instant, continuous neural simulation.
-                AARU models product-market fit, Indian household gatekeeper friction, and competitive price
-                elasticity across 14.7 Million authentic synthetic Indian consumers in under 30 seconds.
-            </p>
-        </div>
-
-        <div class="aaru-hero-stats">
-            <div class="aaru-dot-stat">
-                <span class="aaru-dot-glyph">&lt;</span>
-                <div>
-                    <div class="aaru-dot-val">1.47 Crore</div>
-                    <div class="aaru-dot-lbl">Synthetic Personas (99 Shards)</div>
-                </div>
-            </div>
-            <div class="aaru-dot-stat">
-                <span class="aaru-dot-glyph">%</span>
-                <div>
-                    <div class="aaru-dot-val">99.8%</div>
-                    <div class="aaru-dot-lbl">Perception Model Accuracy</div>
-                </div>
-            </div>
-            <div class="aaru-dot-stat">
-                <span class="aaru-dot-glyph">*</span>
-                <div>
-                    <div class="aaru-dot-val">&lt; 30s</div>
-                    <div class="aaru-dot-lbl">In-Silicon Cohort Inference</div>
-                </div>
-            </div>
-            <div class="aaru-dot-stat">
-                <span class="aaru-dot-glyph">#</span>
-                <div>
-                    <div class="aaru-dot-val">1,281,566</div>
-                    <div class="aaru-dot-lbl">Two-Tower Neural Weights</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+<div class="aaru-hero-stage">
+<video class="aaru-hero-video" autoplay muted loop playsinline aria-hidden="true">
+<source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4" type="video/mp4">
+</video>
+<div class="aaru-hero-top-row">
+<div class="aaru-badge-pop">
+<svg class="aaru-badge-star" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+<path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
+</svg>
+<span>Operational AI Market Intelligence</span>
+</div>
+<div class="aaru-trust-row">
+<span class="aaru-trust-ring"><span class="aaru-trust-inner">2T</span></span>
+<span class="aaru-trust-ring"><span class="aaru-trust-inner">DB</span></span>
+<span class="aaru-trust-ring"><span class="aaru-trust-inner">AI</span></span>
+<span class="aaru-trust-pill">14.7 Million Synthetic Indian Personas</span>
+</div>
+</div>
+<div class="aaru-hero-center">
+<h1 class="aaru-hero-h1">
+<span class="aaru-headline-line">Universal AI Market Intelligence</span>
+<span class="aaru-headline-line">&amp; <em>Consumer Cognition</em> Simulation</span>
+</h1>
+<p class="aaru-hero-lede">
+Replace months of costly, biased survey research with instant, continuous neural simulation.
+AARU models product-market fit, Indian household gatekeeper friction, and competitive price
+elasticity across 14.7 Million authentic synthetic Indian consumers in under 30 seconds.
+</p>
+</div>
+<div class="aaru-hero-stats">
+<div class="aaru-dot-stat">
+<span class="aaru-dot-glyph">&lt;</span>
+<div>
+<div class="aaru-dot-val">1.47 Crore</div>
+<div class="aaru-dot-lbl">Synthetic Personas (99 Shards)</div>
+</div>
+</div>
+<div class="aaru-dot-stat">
+<span class="aaru-dot-glyph">%</span>
+<div>
+<div class="aaru-dot-val">99.8%</div>
+<div class="aaru-dot-lbl">Perception Model Accuracy</div>
+</div>
+</div>
+<div class="aaru-dot-stat">
+<span class="aaru-dot-glyph">*</span>
+<div>
+<div class="aaru-dot-val">&lt; 30s</div>
+<div class="aaru-dot-lbl">In-Silicon Cohort Inference</div>
+</div>
+</div>
+<div class="aaru-dot-stat">
+<span class="aaru-dot-glyph">#</span>
+<div>
+<div class="aaru-dot-val">1,281,566</div>
+<div class="aaru-dot-lbl">Two-Tower Neural Weights</div>
+</div>
+</div>
+</div>
+</div>
+""", unsafe_allow_html=True)
 
     # Primary Liquid-Glass CTA Button below Hero Stage
     col_c1, col_c2, col_c3 = st.columns([1.4, 2.2, 1.4])

@@ -85,14 +85,16 @@ st.markdown("""
         width: 0 !important;
     }
 
-    .main .block-container {
-        max-width: 1380px;
-        padding-top: 1.15rem;
-        padding-bottom: 3.5rem;
-        padding-left: 2rem;
-        padding-right: 2rem;
+    .main .block-container,
+    [data-testid="stMainBlockContainer"] {
+        margin-left: var(--sidebar-w, 256px) !important;
+        margin-right: 0 !important;
+        width: calc(100% - var(--sidebar-w, 256px)) !important;
+        max-width: calc(100% - var(--sidebar-w, 256px)) !important;
+        padding: 1.75rem 2.4rem 3.5rem 2.4rem !important;
         position: relative;
         z-index: 2;
+        transition: margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     html, body, [class*="css"] {
@@ -772,7 +774,336 @@ st.markdown("""
         line-height: 1.35;
     }
 
+    /* ============================================================
+       COLLAPSIBLE LEFT SIDEBAR (UNSTOP-INSPIRED RAIL LAYOUT)
+       ============================================================ */
+    .st-key-aaru_sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        width: var(--sidebar-w, 256px) !important;
+        background: #070709 !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.11) !important;
+        padding: 18px 14px 16px 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+        z-index: 1000 !important;
+        overflow: visible !important;
+        box-shadow: 12px 0 42px rgba(0, 0, 0, 0.72) !important;
+        transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease !important;
+    }
+    .st-key-aaru_sidebar > div[data-testid="stElementContainer"],
+    .st-key-aaru_sidebar .stElementContainer {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .sidebar-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 4px 6px 12px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 6px;
+        min-height: 44px;
+    }
+    .sidebar-brand-row.is-min {
+        justify-content: center;
+        padding: 4px 0 12px 0;
+    }
+    .sidebar-brand-name {
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+    .sidebar-brand-sub {
+        font-size: 0.68rem;
+        color: #8e8e8e;
+        white-space: nowrap;
+    }
+
+    /* Collapse / Expand Floating Toggle Pill (-right-3 top-6) */
+    .st-key-sidebar_collapse_btn {
+        position: absolute !important;
+        right: -13px !important;
+        top: 24px !important;
+        width: 26px !important;
+        height: 26px !important;
+        z-index: 1020 !important;
+    }
+    .st-key-sidebar_collapse_btn button {
+        width: 26px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+        padding: 0 !important;
+        border-radius: 999px !important;
+        background: #141417 !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        color: #ffffff !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75) !important;
+        transition: all 0.2s ease !important;
+    }
+    .st-key-sidebar_collapse_btn button:hover {
+        background: #ffffff !important;
+        color: #050505 !important;
+        border-color: #ffffff !important;
+        transform: scale(1.06) !important;
+    }
+
+    /* Top Role / Context Switcher Card */
+    .st-key-sidebar_role_card {
+        background: #0e0e11 !important;
+        border: 1px solid rgba(255, 255, 255, 0.11) !important;
+        border-radius: 12px !important;
+        padding: 10px 11px 10px 11px !important;
+        margin-bottom: 4px !important;
+        gap: 6px !important;
+    }
+    .sidebar-role-label {
+        font-size: 0.68rem;
+        font-weight: 500;
+        color: #8e8e8e;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .st-key-studio_role_select div[data-baseweb="select"] > div {
+        background: #16161a !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        border-radius: 8px !important;
+        min-height: 34px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Scrollable Middle Vertical Navigation List */
+    .st-key-sidebar_nav_scroll {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        overflow-y: auto !important;
+        overflow-x: visible !important;
+        padding: 6px 0 !important;
+        min-height: 0 !important;
+    }
+    .st-key-sidebar_nav_scroll::-webkit-scrollbar {
+        width: 4px;
+    }
+    .st-key-sidebar_nav_scroll::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+    }
+
+    /* Sidebar Navigation Buttons (Expanded State) */
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button,
+    .st-key-sidebar_footer div.stLinkButton > a,
+    .st-key-sidebar_role_min_btn button {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 11px !important;
+        width: 100% !important;
+        min-height: 42px !important;
+        height: 42px !important;
+        padding: 0 12px !important;
+        border-radius: 10px !important;
+        font-size: 0.86rem !important;
+        font-weight: 500 !important;
+        letter-spacing: -0.01em !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+    }
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="secondary"],
+    .st-key-sidebar_footer div.stLinkButton > a,
+    .st-key-sidebar_role_min_btn button {
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        color: #b8b8be !important;
+    }
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="secondary"]:hover,
+    .st-key-sidebar_footer div.stLinkButton > a:hover,
+    .st-key-sidebar_role_min_btn button:hover {
+        background: rgba(255, 255, 255, 0.07) !important;
+        border-color: rgba(255, 255, 255, 0.14) !important;
+        color: #ffffff !important;
+        transform: none !important;
+    }
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="primary"] {
+        background: linear-gradient(180deg, #ffffff 0%, #ededed 100%) !important;
+        border: 1px solid #ffffff !important;
+        color: #050505 !important;
+        font-weight: 600 !important;
+        box-shadow: 0 6px 18px rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Outline SVG Icon Mask (inherits text color cleanly) */
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
+    .st-key-sidebar_footer div.stLinkButton > a::before,
+    .st-key-sidebar_role_min_btn button::before {
+        content: "";
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        background-color: currentColor;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: 18px 18px;
+        mask-size: 18px 18px;
+    }
+    /* Expanded Right Chevron Indicator */
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::after,
+    .st-key-sidebar_footer div.stLinkButton > a::after {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-left: auto;
+        flex-shrink: 0;
+        opacity: 0.52;
+        background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") no-repeat center / 14px 14px;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") no-repeat center / 14px 14px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
+    .st-key-sidebar_footer div.stLinkButton > a:hover::after {
+        opacity: 0.95;
+        transform: translateX(2px);
+    }
+
+    /* Per-Item Crisp Outline SVG Icons */
+    .st-key-sidebar_nav_0 button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cline x1='12' y1='3' x2='12' y2='6'/%3E%3Cline x1='12' y1='18' x2='12' y2='21'/%3E%3Cline x1='3' y1='12' x2='6' y2='12'/%3E%3Cline x1='18' y1='12' x2='21' y2='12'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cline x1='12' y1='3' x2='12' y2='6'/%3E%3Cline x1='12' y1='18' x2='12' y2='21'/%3E%3Cline x1='3' y1='12' x2='6' y2='12'/%3E%3Cline x1='18' y1='12' x2='21' y2='12'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_nav_1 button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_nav_2 button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_nav_3 button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M21 12c0 1.66-4 3-9 3s-9-1.34-9-3'/%3E%3Cpath d='M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'/%3E%3Cpath d='M21 12c0 1.66-4 3-9 3s-9-1.34-9-3'/%3E%3Cpath d='M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_nav_4 button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cline x1='9' y1='1' x2='9' y2='4'/%3E%3Cline x1='15' y1='1' x2='15' y2='4'/%3E%3Cline x1='9' y1='20' x2='9' y2='23'/%3E%3Cline x1='15' y1='20' x2='15' y2='23'/%3E%3Cline x1='20' y1='9' x2='23' y2='9'/%3E%3Cline x1='20' y1='14' x2='23' y2='14'/%3E%3Cline x1='1' y1='9' x2='4' y2='9'/%3E%3Cline x1='1' y1='14' x2='4' y2='14'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='9' y='9' width='6' height='6'/%3E%3Cline x1='9' y1='1' x2='9' y2='4'/%3E%3Cline x1='15' y1='1' x2='15' y2='4'/%3E%3Cline x1='9' y1='20' x2='9' y2='23'/%3E%3Cline x1='15' y1='20' x2='15' y2='23'/%3E%3Cline x1='20' y1='9' x2='23' y2='9'/%3E%3Cline x1='20' y1='14' x2='23' y2='14'/%3E%3Cline x1='1' y1='9' x2='4' y2='9'/%3E%3Cline x1='1' y1='14' x2='4' y2='14'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_footer div.stLinkButton > a::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_role_min_btn button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+    }
+
+    /* Bottom Pinned Footer */
+    .st-key-sidebar_footer {
+        margin-top: auto !important;
+        padding-top: 12px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+    .sidebar-engine-pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 0.74rem;
+        color: #9a9a9a;
+    }
+    .sidebar-engine-pill.is-min {
+        justify-content: center;
+        padding: 8px 0;
+        width: 46px;
+        margin: 0 auto;
+    }
+
+    /* Mobile Header & Drawer Trigger (Hidden on Desktop >= 901px) */
+    .mobile-studio-bar {
+        display: none;
+    }
+    .st-key-mobile_menu_toggle {
+        display: none !important;
+    }
+
     @media (max-width: 900px) {
+        .main .block-container,
+        [data-testid="stMainBlockContainer"] {
+            margin-left: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 4.5rem 1.15rem 3rem 1.15rem !important;
+        }
+        .st-key-sidebar_collapse_btn {
+            display: none !important;
+        }
+        .mobile-studio-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 58px;
+            padding: 0 64px 0 16px;
+            background: rgba(7, 7, 9, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+            z-index: 990;
+        }
+        .st-key-mobile_menu_toggle {
+            display: block !important;
+            position: fixed !important;
+            top: 10px !important;
+            right: 14px !important;
+            width: 38px !important;
+            height: 38px !important;
+            z-index: 1030 !important;
+        }
+        .st-key-mobile_menu_toggle button {
+            width: 38px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            padding: 0 !important;
+            border-radius: 8px !important;
+            background: #141417 !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            font-size: 1.1rem !important;
+        }
         .aaru-hero-stage {
             padding: 24px 20px;
             min-height: auto;
@@ -817,48 +1148,22 @@ AARU_LOGO_SVG = '<svg viewBox="0 0 31.5 48.5" width="24" height="36" fill="none"
 
 def set_nav(target_page: str):
     st.session_state["nav_radio"] = target_page
+    st.session_state["mobile_sidebar_open"] = False
+
+def toggle_sidebar():
+    st.session_state["sidebar_collapsed"] = not st.session_state.get("sidebar_collapsed", False)
+
+def toggle_mobile_sidebar():
+    st.session_state["mobile_sidebar_open"] = not st.session_state.get("mobile_sidebar_open", False)
 
 # -----------------------------------------------------------------------------
-# TOP NAVBAR COMPONENT (PURE TESTING STUDIO NAVIGATION)
+# COLLAPSIBLE LEFT SIDEBAR NAVIGATION (UNSTOP-STYLE RAIL + MOBILE DRAWER)
 # -----------------------------------------------------------------------------
 def render_top_navbar():
-    st.html(f'''
-<div class="top-nav-container">
-<div class="top-nav-brand">
-{AARU_LOGO_SVG}
-<div class="top-nav-brand-text">
-<span class="brand-title">AARU <span class="brand-accent">STUDIO</span></span>
-<span class="brand-caption">Product Testing &amp; Consumer Cognition Simulation</span>
-</div>
-</div>
-<div class="top-nav-badge">
-<span class="live-dot"></span> In-Silicon Engine Online
-</div>
-</div>
-''')
+    is_collapsed = st.session_state.get("sidebar_collapsed", False)
+    mobile_open = st.session_state.get("mobile_sidebar_open", False)
+    active_role = st.session_state.get("studio_role_select", "Product Architect")
 
-    nav_cols = st.columns([1.3, 1.25, 1.25, 1.3, 1.3, 1.35])
-    pages = [
-        ("🔮 Predictor", "🔮 Universal Market Predictor"),
-        ("💬 Interview", "💬 Live Persona Interview"),
-        ("👥 Focus Group", "👥 Synthetic Focus Group"),
-        ("📊 1.47Cr Data", "📊 1.47Cr Database Explorer"),
-        ("🧠 Neural Net", "🧠 Neural Network Architecture"),
-    ]
-    curr_page = st.session_state.get("nav_radio", "🔮 Universal Market Predictor")
-
-    for idx, (label, val) in enumerate(pages):
-        is_active = (curr_page == val)
-        nav_cols[idx].button(
-            label,
-            key=f"top_btn_{idx}",
-            on_click=set_nav,
-            args=(val,),
-            use_container_width=True,
-            type="primary" if is_active else "secondary"
-        )
-    
-    # Dynamic return link back to the 1st Corporate Website (local or Vercel production)
     corp_url = st.session_state.get("corporate_return_url")
     if not corp_url:
         try:
@@ -866,8 +1171,182 @@ def render_top_navbar():
         except Exception:
             host_hdr = ""
         corp_url = "http://localhost:8000" if ("localhost" in host_hdr or "127.0.0.1" in host_hdr) else "https://aaru-india.vercel.app"
-    nav_cols[5].link_button("Website ↗", corp_url, use_container_width=True)
-    st.html("<div style='margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08);'></div>")
+
+    # Dynamic state CSS for smooth w-64 <-> w-20 width transition, tooltips & mobile drawer
+    sidebar_w = "80px" if is_collapsed else "256px"
+    collapsed_css = ""
+    if is_collapsed:
+        collapsed_css = f"""
+        .st-key-aaru_sidebar {{
+            padding: 18px 10px 16px 10px !important;
+        }}
+        .st-key-sidebar_nav_scroll {{
+            overflow: visible !important;
+        }}
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button,
+        .st-key-sidebar_footer div.stLinkButton > a,
+        .st-key-sidebar_role_min_btn button {{
+            width: 48px !important;
+            height: 46px !important;
+            padding: 0 !important;
+            margin: 0 auto !important;
+            justify-content: center !important;
+            font-size: 0 !important;
+            gap: 0 !important;
+        }}
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
+        .st-key-sidebar_footer div.stLinkButton > a::before,
+        .st-key-sidebar_role_min_btn button::before {{
+            width: 20px !important;
+            height: 20px !important;
+            -webkit-mask-size: 20px 20px !important;
+            mask-size: 20px 20px !important;
+        }}
+        /* Hover Tooltips in Minimized Icon-Only Mode */
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::after,
+        .st-key-sidebar_footer div.stLinkButton > a::after,
+        .st-key-sidebar_role_min_btn button::after {{
+            position: absolute !important;
+            left: calc(100% + 14px) !important;
+            top: 50% !important;
+            transform: translateY(-50%) translateX(-4px) !important;
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            background: #141418 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            border-radius: 8px !important;
+            padding: 5px 11px !important;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            line-height: 1.3 !important;
+            white-space: nowrap !important;
+            pointer-events: none !important;
+            opacity: 0 !important;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75) !important;
+            -webkit-mask: none !important;
+            mask: none !important;
+            z-index: 1050 !important;
+            transition: opacity 0.18s ease, transform 0.18s ease !important;
+        }}
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
+        .st-key-sidebar_footer div.stLinkButton > a:hover::after,
+        .st-key-sidebar_role_min_btn button:hover::after {{
+            opacity: 1 !important;
+            transform: translateY(-50%) translateX(0) !important;
+        }}
+        .st-key-sidebar_nav_0 button::after {{ content: "Predictor"; }}
+        .st-key-sidebar_nav_1 button::after {{ content: "Interview"; }}
+        .st-key-sidebar_nav_2 button::after {{ content: "Focus Group"; }}
+        .st-key-sidebar_nav_3 button::after {{ content: "1.47Cr Data"; }}
+        .st-key-sidebar_nav_4 button::after {{ content: "Neural Net"; }}
+        .st-key-sidebar_footer div.stLinkButton > a::after {{ content: "Corporate Site"; }}
+        .st-key-sidebar_role_min_btn button::after {{ content: "Viewing as: {active_role}"; }}
+        """
+
+    mobile_drawer_css = f"""
+    @media (max-width: 900px) {{
+        .st-key-aaru_sidebar {{
+            width: 260px !important;
+            transform: translateX({"0" if mobile_open else "-105%"}) !important;
+        }}
+    }}
+    """
+
+    st.html(f"""
+<style>
+:root {{ --sidebar-w: {sidebar_w}; }}
+{collapsed_css}
+{mobile_drawer_css}
+</style>
+<div class="mobile-studio-bar">
+    <div style="display:flex;align-items:center;gap:10px;">
+        {AARU_LOGO_SVG}
+        <span class="sidebar-brand-name">AARU <span class="brand-accent">STUDIO</span></span>
+    </div>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;color:#9a9a9a;">
+        <span class="live-dot"></span> Online
+    </span>
+</div>
+""")
+
+    st.button(
+        "✕" if mobile_open else "☰",
+        key="mobile_menu_toggle",
+        on_click=toggle_mobile_sidebar,
+        help="Toggle navigation drawer",
+    )
+
+    with st.container(key="aaru_sidebar"):
+        st.button(
+            "›" if is_collapsed else "‹",
+            key="sidebar_collapse_btn",
+            on_click=toggle_sidebar,
+            help="Expand sidebar" if is_collapsed else "Collapse sidebar",
+        )
+
+        # Brand Header
+        if is_collapsed:
+            st.html(f'<div class="sidebar-brand-row is-min">{AARU_LOGO_SVG}</div>')
+        else:
+            st.html(f'''
+<div class="sidebar-brand-row">
+    {AARU_LOGO_SVG}
+    <div>
+        <div class="sidebar-brand-name">AARU <span class="brand-accent">STUDIO</span></div>
+        <div class="sidebar-brand-sub">In-Silicon Testing</div>
+    </div>
+</div>
+''')
+
+        # Top Role / Workspace Context Switcher Card
+        if is_collapsed:
+            st.button(
+                "Role",
+                key="sidebar_role_min_btn",
+                on_click=toggle_sidebar,
+                help=f"Viewing as: {active_role}",
+            )
+        else:
+            with st.container(key="sidebar_role_card"):
+                st.html('<div class="sidebar-role-label"><span>You\'re viewing as</span><span>◆</span></div>')
+                st.selectbox(
+                    "You're viewing as",
+                    ["Product Architect", "Growth Strategist", "Enterprise Analyst"],
+                    key="studio_role_select",
+                    label_visibility="collapsed",
+                )
+
+        # Scrollable Middle Vertical Navigation List
+        pages = [
+            ("Predictor", "🔮 Universal Market Predictor"),
+            ("Interview", "💬 Live Persona Interview"),
+            ("Focus Group", "👥 Synthetic Focus Group"),
+            ("1.47Cr Data", "📊 1.47Cr Database Explorer"),
+            ("Neural Net", "🧠 Neural Network Architecture"),
+        ]
+        curr_page = st.session_state.get("nav_radio", "🔮 Universal Market Predictor")
+
+        with st.container(key="sidebar_nav_scroll"):
+            for idx, (label, val) in enumerate(pages):
+                is_active = (curr_page == val)
+                st.button(
+                    label,
+                    key=f"sidebar_nav_{idx}",
+                    on_click=set_nav,
+                    args=(val,),
+                    use_container_width=True,
+                    type="primary" if is_active else "secondary",
+                )
+
+        # Pinned Bottom Footer Action Item
+        with st.container(key="sidebar_footer"):
+            if is_collapsed:
+                st.html('<div class="sidebar-engine-pill is-min" title="In-Silicon Engine Online"><span class="live-dot"></span></div>')
+            else:
+                st.html('<div class="sidebar-engine-pill"><span class="live-dot"></span><span>In-Silicon Engine Online</span></div>')
+            st.link_button("Corporate Site", corp_url, use_container_width=True)
 
 # -----------------------------------------------------------------------------
 # ACTIVE PAGE STATE ROUTING & WEBSITE WORKFLOW DEEP-LINK HANDLER

@@ -237,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.body) document.body.scrollTop = 0;
 
     try { initTopbarAndMobileMenu(); } catch (err) { console.error("Error in initTopbarAndMobileMenu:", err); }
+    try { initStudioWorkflowLinks(); } catch (err) { console.error("Error in initStudioWorkflowLinks:", err); }
     try { initTaxonomyExplorer(); } catch (err) { console.error("Error in initTaxonomyExplorer:", err); }
     try { initSmoothScrolling(); } catch (err) { console.error("Error in initSmoothScrolling:", err); }
     try { initCapsuleNavScrollSpy(); } catch (err) { console.error("Error in initCapsuleNavScrollSpy:", err); }
@@ -258,6 +259,68 @@ window.addEventListener("load", () => {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
 });
+
+/**
+ * 0B. Bidirectional Studio Workflow Resolver (Localhost <-> Cloud Production)
+ */
+const AARU_ENV = {
+    isLocal: ["localhost", "127.0.0.1", ""].includes(window.location.hostname),
+    localStudioUrl: "http://localhost:8501",
+    prodStudioUrl: "https://aaru-india-studio.streamlit.app",
+};
+
+const HTTP_URL_RE = new RegExp("^https?://", "i");
+const TRAILING_SLASH_RE = new RegExp("/+$");
+
+function getStudioBaseUrl() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const override = params.get("studio_url");
+        if (override && HTTP_URL_RE.test(override)) {
+            const cleanOverride = override.replace(TRAILING_SLASH_RE, "");
+            localStorage.setItem("aaru_studio_url", cleanOverride);
+            return cleanOverride;
+        }
+        const stored = localStorage.getItem("aaru_studio_url");
+        if (!AARU_ENV.isLocal && stored && HTTP_URL_RE.test(stored)) {
+            return stored.replace(TRAILING_SLASH_RE, "");
+        }
+    } catch (_) {
+        // Ignore storage errors in restricted contexts
+    }
+    return AARU_ENV.isLocal ? AARU_ENV.localStudioUrl : AARU_ENV.prodStudioUrl;
+}
+
+function buildStudioUrl(options = {}) {
+    const base = getStudioBaseUrl();
+    const qs = new URLSearchParams();
+    if (options.nav) qs.set("nav", options.nav);
+    if (options.industry) qs.set("industry", options.industry);
+    if (options.category) qs.set("category", options.category);
+    if (options.src) qs.set("src", options.src);
+    if (window.location.origin && HTTP_URL_RE.test(window.location.origin)) {
+        qs.set("return_url", window.location.origin);
+    }
+    const queryStr = qs.toString();
+    return queryStr ? `${base}/?${queryStr}` : base;
+}
+
+function initStudioWorkflowLinks() {
+    document.querySelectorAll("a[data-studio-nav]").forEach((anchor) => {
+        const targetNav = anchor.getAttribute("data-studio-nav") || "simulator";
+        anchor.href = buildStudioUrl({ nav: targetNav, src: "web" });
+    });
+
+    const endpointLabel = document.getElementById("studioEndpointLabel");
+    if (endpointLabel) {
+        try {
+            const parsed = new URL(getStudioBaseUrl());
+            endpointLabel.innerHTML = `Studio: <b>${escapeHtml(parsed.host)}</b>`;
+        } catch (_) {
+            // Keep default label
+        }
+    }
+}
 
 /**
  * 1. Initialize Universal Taxonomy Matrix Explorer
@@ -311,16 +374,23 @@ function initTaxonomyExplorer() {
         `;
     }
 
-    function buildSubsectorCardsHtml(entries) {
+    function buildSubsectorCardsHtml(entries, industryName) {
         return entries
-            .map(([subName, prods]) => `
+            .map(([subName, prods]) => {
+                const studioHref = buildStudioUrl({
+                    nav: "simulator",
+                    industry: industryName,
+                    category: subName,
+                    src: "taxonomy",
+                });
+                return `
                 <div class="subsector-plate">
                     <div class="subsector-plate-main">
                         <h4 class="subsector-plate-title">${escapeHtml(subName)}</h4>
                     </div>
                     <div class="subsector-plate-footer">
                         <span class="subsector-plate-prodcount">${prods.length} Products</span>
-                        <a href="http://localhost:8501"
+                        <a href="${escapeHtml(studioHref)}"
                            target="_blank"
                            class="subsector-dot-btn"
                            style="--dot-gloss-ms: ${DOT_SPRING.glossMs}ms"
@@ -334,7 +404,8 @@ function initTaxonomyExplorer() {
                         </a>
                     </div>
                 </div>
-            `)
+            `;
+            })
             .join("");
     }
 
@@ -512,7 +583,7 @@ function initTaxonomyExplorer() {
         // 2. Populate floating card content
         floatingTitle.textContent = industryName;
         floatingPill.textContent = pillText;
-        floatingGrid.innerHTML = buildSubsectorCardsHtml(subEntries);
+        floatingGrid.innerHTML = buildSubsectorCardsHtml(subEntries, industryName);
         bindStatusDotButtons(floatingGrid);
         if (floatingBody) floatingBody.scrollTop = 0;
 
@@ -833,14 +904,13 @@ function initSimulatorLiveHealthCheck() {
     const statusIndicator = document.querySelector(".status-indicator");
     if (!statusIndicator) return;
 
-    // Check Streamlit health endpoint asynchronously
-    fetch("http://localhost:8501/_stcore/health", { method: "GET", mode: "no-cors" })
+    const healthUrl = `${getStudioBaseUrl()}/_stcore/health`;
+    fetch(healthUrl, { method: "GET", mode: "no-cors" })
         .then(() => {
             statusIndicator.classList.add("online");
             statusIndicator.classList.remove("offline");
         })
         .catch(() => {
-            // Even if no-cors is blocked or pending, it is running locally
             statusIndicator.classList.add("online");
         });
 }

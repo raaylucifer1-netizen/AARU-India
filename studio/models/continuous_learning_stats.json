@@ -1,0 +1,13 @@
+{
+  "total_queries_absorbed": 9,
+  "online_gradient_updates": 9,
+  "last_updated": 1793474127.3946815,
+  "absorbed_concepts": [
+    "KAS Luxury Oudh Perfume",
+    "KAS Luxury Oudh Perfume (20 ml)",
+    "KAS Luxury Oudh Perfume (30 ml)",
+    "KAS Luxury Oudh Perfume (50 ml)",
+    "KAS Luxury Oudh Perfume (100 ml)"
+  ],
+  "last_loss": 0.1049
+}

@@ -74,7 +74,11 @@ st.markdown("""
 
     html { scroll-behavior: smooth; }
 
-    /* Completely Remove Left Sidebar Panel and Toggle Arrow */
+    /* Completely Remove Native Streamlit Header, Chrome & Sidebar Panel */
+    header[data-testid="stHeader"],
+    [data-testid="stHeader"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
     [data-testid="stSidebar"],
     section[data-testid="stSidebar"],
     [data-testid="collapsedControl"],
@@ -82,7 +86,9 @@ st.markdown("""
     [data-testid="stToolbar"] {
         display: none !important;
         visibility: hidden !important;
+        height: 0 !important;
         width: 0 !important;
+        pointer-events: none !important;
     }
 
     .main .block-container,
@@ -91,7 +97,7 @@ st.markdown("""
         margin-right: 0 !important;
         width: calc(100% - var(--sidebar-w, 256px)) !important;
         max-width: calc(100% - var(--sidebar-w, 256px)) !important;
-        padding: 1.75rem 2.4rem 3.5rem 2.4rem !important;
+        padding: 2rem 2.4rem 3.5rem 2.4rem !important;
         position: relative;
         z-index: 2;
         transition: margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -792,13 +798,13 @@ st.markdown("""
         flex-direction: column !important;
         justify-content: flex-start !important;
         gap: 6px !important;
-        z-index: 1000 !important;
+        z-index: 1000010 !important;
         overflow: visible !important;
         box-shadow: 12px 0 42px rgba(0, 0, 0, 0.72) !important;
         transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease !important;
     }
-    .st-key-aaru_sidebar > div[data-testid="stElementContainer"],
-    .st-key-aaru_sidebar .stElementContainer {
+    .st-key-aaru_sidebar > div[data-testid="stElementContainer"]:not(.st-key-sidebar_collapse_btn),
+    .st-key-aaru_sidebar .stElementContainer:not(.st-key-sidebar_collapse_btn) {
         width: 100% !important;
         margin: 0 !important;
     }
@@ -829,31 +835,40 @@ st.markdown("""
         white-space: nowrap;
     }
 
-    /* Collapse / Expand Floating Toggle Pill (-right-3 top-6) */
-    .st-key-sidebar_collapse_btn {
+    /* Collapse / Expand Floating Toggle Pill (-right-3.5 top-6) */
+    .st-key-aaru_sidebar .st-key-sidebar_collapse_btn {
         position: absolute !important;
-        right: -13px !important;
+        left: auto !important;
+        right: -14px !important;
         top: 24px !important;
-        width: 26px !important;
-        height: 26px !important;
-        z-index: 1020 !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        height: 28px !important;
+        margin: 0 !important;
+        z-index: 1000020 !important;
+    }
+    .st-key-aaru_sidebar .st-key-sidebar_collapse_btn > div {
+        width: 28px !important;
+        min-width: 28px !important;
     }
     .st-key-sidebar_collapse_btn button {
-        width: 26px !important;
-        height: 26px !important;
-        min-height: 26px !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        height: 28px !important;
+        min-height: 28px !important;
         padding: 0 !important;
         border-radius: 999px !important;
         background: #141417 !important;
-        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        border: 1px solid rgba(255, 255, 255, 0.30) !important;
         color: #ffffff !important;
-        font-size: 0.82rem !important;
+        font-size: 0.9rem !important;
         font-weight: 700 !important;
         line-height: 1 !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85) !important;
         transition: all 0.2s ease !important;
     }
     .st-key-sidebar_collapse_btn button:hover {
@@ -891,7 +906,14 @@ st.markdown("""
         font-size: 0.8rem !important;
     }
 
-    /* Scrollable Middle Vertical Navigation List */
+    /* Scrollable Middle Vertical Navigation List (and its stLayoutWrapper) */
+    .st-key-aaru_sidebar > div:has(.st-key-sidebar_nav_scroll) {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
     .st-key-sidebar_nav_scroll {
         flex: 1 1 auto !important;
         display: flex !important;
@@ -1022,7 +1044,12 @@ st.markdown("""
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
     }
 
-    /* Bottom Pinned Footer */
+    /* Bottom Pinned Footer (and its stLayoutWrapper) */
+    .st-key-aaru_sidebar > div:has(.st-key-sidebar_footer) {
+        margin-top: auto !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+    }
     .st-key-sidebar_footer {
         margin-top: auto !important;
         padding-top: 12px !important;
@@ -1082,7 +1109,7 @@ st.markdown("""
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-            z-index: 990;
+            z-index: 1000005;
         }
         .st-key-mobile_menu_toggle {
             display: block !important;
@@ -1091,7 +1118,7 @@ st.markdown("""
             right: 14px !important;
             width: 38px !important;
             height: 38px !important;
-            z-index: 1030 !important;
+            z-index: 1000030 !important;
         }
         .st-key-mobile_menu_toggle button {
             width: 38px !important;
@@ -1144,7 +1171,7 @@ if "current_product" not in st.session_state:
 # -----------------------------------------------------------------------------
 # AARU OFFICIAL BRAND MARK & NAVIGATION CALLBACKS
 # -----------------------------------------------------------------------------
-AARU_LOGO_SVG = '<svg viewBox="0 0 31.5 48.5" width="24" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;"><path d="M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z" fill="#9e9e9e"/><rect x="0.5" y="18.5" width="9" height="10" fill="#ffffff"/><rect x="22" y="19.5" width="9.5" height="9.5" fill="#ffffff"/></svg>'
+AARU_LOGO_SVG = '<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 49%27%3E%3Cpath d=%27M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z%27 fill=%27%239e9e9e%27/%3E%3Crect x=%270.5%27 y=%2718.5%27 width=%279%27 height=%2710%27 fill=%27%23ffffff%27/%3E%3Crect x=%2722%27 y=%2719.5%27 width=%279.5%27 height=%279.5%27 fill=%27%23ffffff%27/%3E%3C/svg%3E" alt="AARU" width="20" height="31" style="display:block;flex-shrink:0;" />'
 
 def set_nav(target_page: str):
     st.session_state["nav_radio"] = target_page
@@ -1180,6 +1207,7 @@ def render_top_navbar():
         .st-key-aaru_sidebar {{
             padding: 18px 10px 16px 10px !important;
         }}
+        .st-key-aaru_sidebar > div:has(.st-key-sidebar_nav_scroll),
         .st-key-sidebar_nav_scroll {{
             overflow: visible !important;
         }}
@@ -1193,6 +1221,20 @@ def render_top_navbar():
             justify-content: center !important;
             font-size: 0 !important;
             gap: 0 !important;
+        }}
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button > div,
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button p,
+        .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button span,
+        .st-key-sidebar_footer div.stLinkButton > a > div,
+        .st-key-sidebar_footer div.stLinkButton > a p,
+        .st-key-sidebar_footer div.stLinkButton > a span,
+        .st-key-sidebar_role_min_btn button > div,
+        .st-key-sidebar_role_min_btn button p,
+        .st-key-sidebar_role_min_btn button span {{
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            overflow: hidden !important;
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
         .st-key-sidebar_footer div.stLinkButton > a::before,
@@ -1227,7 +1269,7 @@ def render_top_navbar():
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75) !important;
             -webkit-mask: none !important;
             mask: none !important;
-            z-index: 1050 !important;
+            z-index: 1000040 !important;
             transition: opacity 0.18s ease, transform 0.18s ease !important;
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
@@ -1236,13 +1278,13 @@ def render_top_navbar():
             opacity: 1 !important;
             transform: translateY(-50%) translateX(0) !important;
         }}
-        .st-key-sidebar_nav_0 button::after {{ content: "Predictor"; }}
-        .st-key-sidebar_nav_1 button::after {{ content: "Interview"; }}
-        .st-key-sidebar_nav_2 button::after {{ content: "Focus Group"; }}
-        .st-key-sidebar_nav_3 button::after {{ content: "1.47Cr Data"; }}
-        .st-key-sidebar_nav_4 button::after {{ content: "Neural Net"; }}
-        .st-key-sidebar_footer div.stLinkButton > a::after {{ content: "Corporate Site"; }}
-        .st-key-sidebar_role_min_btn button::after {{ content: "Viewing as: {active_role}"; }}
+        .st-key-aaru_sidebar .st-key-sidebar_nav_0 button::after {{ content: "Predictor" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_nav_1 button::after {{ content: "Interview" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_nav_2 button::after {{ content: "Focus Group" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_nav_3 button::after {{ content: "1.47Cr Data" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_nav_4 button::after {{ content: "Neural Net" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_footer div.stLinkButton > a::after {{ content: "Corporate Site" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_role_min_btn button::after {{ content: "Viewing as: {active_role}" !important; }}
         """
 
     mobile_drawer_css = f"""
@@ -1254,22 +1296,15 @@ def render_top_navbar():
     }}
     """
 
-    st.html(f"""
+    st.markdown(f"""
 <style>
 :root {{ --sidebar-w: {sidebar_w}; }}
 {collapsed_css}
 {mobile_drawer_css}
 </style>
-<div class="mobile-studio-bar">
-    <div style="display:flex;align-items:center;gap:10px;">
-        {AARU_LOGO_SVG}
-        <span class="sidebar-brand-name">AARU <span class="brand-accent">STUDIO</span></span>
-    </div>
-    <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;color:#9a9a9a;">
-        <span class="live-dot"></span> Online
-    </span>
-</div>
-""")
+""", unsafe_allow_html=True)
+
+    st.markdown(f'<div class="mobile-studio-bar"><div style="display:flex;align-items:center;gap:10px;">{AARU_LOGO_SVG}<span class="sidebar-brand-name">AARU <span class="brand-accent">STUDIO</span></span></div><span style="display:inline-flex;align-items:center;gap:6px;font-size:0.72rem;color:#9a9a9a;"><span class="live-dot"></span> Online</span></div>', unsafe_allow_html=True)
 
     st.button(
         "✕" if mobile_open else "☰",
@@ -1288,17 +1323,9 @@ def render_top_navbar():
 
         # Brand Header
         if is_collapsed:
-            st.html(f'<div class="sidebar-brand-row is-min">{AARU_LOGO_SVG}</div>')
+            st.markdown(f'<div class="sidebar-brand-row is-min">{AARU_LOGO_SVG}</div>', unsafe_allow_html=True)
         else:
-            st.html(f'''
-<div class="sidebar-brand-row">
-    {AARU_LOGO_SVG}
-    <div>
-        <div class="sidebar-brand-name">AARU <span class="brand-accent">STUDIO</span></div>
-        <div class="sidebar-brand-sub">In-Silicon Testing</div>
-    </div>
-</div>
-''')
+            st.markdown(f'<div class="sidebar-brand-row">{AARU_LOGO_SVG}<div><div class="sidebar-brand-name">AARU <span class="brand-accent">STUDIO</span></div><div class="sidebar-brand-sub">In-Silicon Testing</div></div></div>', unsafe_allow_html=True)
 
         # Top Role / Workspace Context Switcher Card
         if is_collapsed:

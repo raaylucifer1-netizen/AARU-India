@@ -806,41 +806,15 @@ if "current_product" not in st.session_state:
     st.session_state["current_product"] = None
 
 # -----------------------------------------------------------------------------
-# AARU OFFICIAL BRAND ASSETS & FOUNDER DIRECTORY (CUSTOMIZABLE)
+# AARU OFFICIAL BRAND MARK & NAVIGATION CALLBACKS
 # -----------------------------------------------------------------------------
 AARU_LOGO_SVG = '<svg viewBox="0 0 31.5 48.5" width="24" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;"><path d="M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z" fill="#9e9e9e"/><rect x="0.5" y="18.5" width="9" height="10" fill="#ffffff"/><rect x="22" y="19.5" width="9.5" height="9.5" fill="#ffffff"/></svg>'
 
-MALE_AVATAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;"><circle cx="32" cy="32" r="29" fill="#0a0a0c" stroke="rgba(255,255,255,0.22)" stroke-width="1"/><circle cx="32" cy="32" r="21" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 4"/><text x="32" y="36" text-anchor="middle" fill="#fafafa" font-family="Inter, sans-serif" font-size="13" font-weight="400" letter-spacing="2">RAAY</text></svg>'
-
-FEMALE_AVATAR_SVG = '<svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;"><circle cx="32" cy="32" r="29" fill="#0a0a0c" stroke="rgba(255,255,255,0.22)" stroke-width="1"/><circle cx="32" cy="32" r="21" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="4 3"/><text x="32" y="36" text-anchor="middle" fill="#fafafa" font-family="Inter, sans-serif" font-size="13" font-weight="400" letter-spacing="2">KAS</text></svg>'
-
-# >>> REAL CONTACT CREDENTIALS <<<
-CONTACT_DIRECTORY = {
-    "Ravikant Upadhyay (AI Systems Lead)": {
-        "name": "Ravikant Upadhyay",
-        "title": "Founding AI Architect & Neural Systems Lead",
-        "email": "raaylucifer1@gmail.com",
-        "linkedin": "https://www.linkedin.com/in/ravikant-upadhyay-385171370/",
-        "github": "https://github.com/raaylucifer1-netizen",
-        "role_badge": "AI Systems Lead",
-        "avatar_svg": MALE_AVATAR_SVG
-    }
-}
-
-# -----------------------------------------------------------------------------
-# NAVIGATION CALLBACKS (PRE-WIDGET INSTANTIATION HOOKS)
-# -----------------------------------------------------------------------------
 def set_nav(target_page: str):
     st.session_state["nav_radio"] = target_page
 
-def set_nav_to_simulator():
-    st.session_state["nav_radio"] = "🔮 Universal Market Predictor"
-
-def set_nav_to_home():
-    st.session_state["nav_radio"] = "🏠 Home & Platform Overview"
-
 # -----------------------------------------------------------------------------
-# TOP NAVBAR COMPONENT (MATCHING CORPORATE WEBSITE)
+# TOP NAVBAR COMPONENT (PURE TESTING STUDIO NAVIGATION)
 # -----------------------------------------------------------------------------
 def render_top_navbar():
     st.html(f'''
@@ -848,8 +822,8 @@ def render_top_navbar():
 <div class="top-nav-brand">
 {AARU_LOGO_SVG}
 <div class="top-nav-brand-text">
-<span class="brand-title">AARU <span class="brand-accent">INDIA</span></span>
-<span class="brand-caption">Universal Market Intelligence & Consumer Simulation Studio</span>
+<span class="brand-title">AARU <span class="brand-accent">STUDIO</span></span>
+<span class="brand-caption">Product Testing &amp; Consumer Cognition Simulation</span>
 </div>
 </div>
 <div class="top-nav-badge">
@@ -858,16 +832,15 @@ def render_top_navbar():
 </div>
 ''')
 
-    nav_cols = st.columns([1.1, 1.35, 1.25, 1.25, 1.3, 1.35, 1.6])
+    nav_cols = st.columns([1.3, 1.25, 1.25, 1.3, 1.3, 1.35])
     pages = [
-        ("🏠 Home", "🏠 Home & Platform Overview"),
         ("🔮 Predictor", "🔮 Universal Market Predictor"),
         ("💬 Interview", "💬 Live Persona Interview"),
         ("👥 Focus Group", "👥 Synthetic Focus Group"),
         ("📊 1.47Cr Data", "📊 1.47Cr Database Explorer"),
         ("🧠 Neural Net", "🧠 Neural Network Architecture"),
     ]
-    curr_page = st.session_state.get("nav_radio", "🏠 Home & Platform Overview")
+    curr_page = st.session_state.get("nav_radio", "🔮 Universal Market Predictor")
 
     for idx, (label, val) in enumerate(pages):
         is_active = (curr_page == val)
@@ -888,8 +861,8 @@ def render_top_navbar():
         except Exception:
             host_hdr = ""
         corp_url = "http://localhost:8000" if ("localhost" in host_hdr or "127.0.0.1" in host_hdr) else "https://aaru-india.vercel.app"
-    nav_cols[6].link_button("Corporate Site ↗", corp_url, use_container_width=True)
-    st.html("<div style='margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08);'></div>")
+    nav_cols[5].link_button("Website ↗", corp_url, use_container_width=True)
+    st.html("<div style='margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08);'></div>")
 
     # Force-scroll to top on load & preserve deep-linked taxonomy workflow across refreshes
     components.html("""
@@ -913,7 +886,7 @@ def render_top_navbar():
 # ACTIVE PAGE STATE ROUTING & WEBSITE WORKFLOW DEEP-LINK HANDLER
 # -----------------------------------------------------------------------------
 NAV_PARAM_MAP = {
-    "home": "🏠 Home & Platform Overview",
+    "home": "🔮 Universal Market Predictor",
     "simulator": "🔮 Universal Market Predictor",
     "predictor": "🔮 Universal Market Predictor",
     "interview": "💬 Live Persona Interview",
@@ -964,456 +937,10 @@ if hasattr(st, "query_params"):
 
         st.session_state["_applied_wf_sig"] = wf_sig
 
-if "nav_radio" not in st.session_state:
-    st.session_state["nav_radio"] = "🏠 Home & Platform Overview"
+if "nav_radio" not in st.session_state or st.session_state.get("nav_radio") == "🏠 Home & Platform Overview":
+    st.session_state["nav_radio"] = "🔮 Universal Market Predictor"
 
 nav_choice = st.session_state["nav_radio"]
-
-# -----------------------------------------------------------------------------
-# 0. HOME & PLATFORM OVERVIEW RENDERER
-# -----------------------------------------------------------------------------
-def render_home_page():
-    # Single-Viewport Video Hero Stage (flush-left HTML so CommonMark never wraps nested divs as code blocks)
-    st.markdown("""
-<div class="aaru-hero-stage">
-<video class="aaru-hero-video" autoplay muted loop playsinline aria-hidden="true">
-<source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4" type="video/mp4">
-</video>
-<div class="aaru-hero-top-row">
-<div class="aaru-badge-pop">
-<svg class="aaru-badge-star" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-<path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/>
-</svg>
-<span>Operational AI Market Intelligence</span>
-</div>
-<div class="aaru-trust-row">
-<span class="aaru-trust-ring"><span class="aaru-trust-inner">2T</span></span>
-<span class="aaru-trust-ring"><span class="aaru-trust-inner">DB</span></span>
-<span class="aaru-trust-ring"><span class="aaru-trust-inner">AI</span></span>
-<span class="aaru-trust-pill">14.7 Million Synthetic Indian Personas</span>
-</div>
-</div>
-<div class="aaru-hero-center">
-<h1 class="aaru-hero-h1">
-<span class="aaru-headline-line">Universal AI Market Intelligence</span>
-<span class="aaru-headline-line">&amp; <em>Consumer Cognition</em> Simulation</span>
-</h1>
-<p class="aaru-hero-lede">
-Replace months of costly, biased survey research with instant, continuous neural simulation.
-AARU models product-market fit, Indian household gatekeeper friction, and competitive price
-elasticity across 14.7 Million authentic synthetic Indian consumers in under 30 seconds.
-</p>
-</div>
-<div class="aaru-hero-stats">
-<div class="aaru-dot-stat">
-<span class="aaru-dot-glyph">&lt;</span>
-<div>
-<div class="aaru-dot-val">1.47 Crore</div>
-<div class="aaru-dot-lbl">Synthetic Personas (99 Shards)</div>
-</div>
-</div>
-<div class="aaru-dot-stat">
-<span class="aaru-dot-glyph">%</span>
-<div>
-<div class="aaru-dot-val">99.8%</div>
-<div class="aaru-dot-lbl">Perception Model Accuracy</div>
-</div>
-</div>
-<div class="aaru-dot-stat">
-<span class="aaru-dot-glyph">*</span>
-<div>
-<div class="aaru-dot-val">&lt; 30s</div>
-<div class="aaru-dot-lbl">In-Silicon Cohort Inference</div>
-</div>
-</div>
-<div class="aaru-dot-stat">
-<span class="aaru-dot-glyph">#</span>
-<div>
-<div class="aaru-dot-val">1,281,566</div>
-<div class="aaru-dot-lbl">Two-Tower Neural Weights</div>
-</div>
-</div>
-</div>
-</div>
-""", unsafe_allow_html=True)
-
-    # Primary Liquid-Glass CTA Button below Hero Stage
-    col_c1, col_c2, col_c3 = st.columns([1.4, 2.2, 1.4])
-    with col_c2:
-        st.button(
-            "Launch Product Testing Simulator (Live Demo)",
-            type="primary",
-            use_container_width=True,
-            key="hero_top_demo_btn",
-            on_click=set_nav_to_simulator
-        )
-
-    # Editorial Outline Marquee Strip (Prompt 3 inspired with Real AARU Stack)
-    st.markdown("""
-    <div class="aaru-marquee-wrap" aria-hidden="true">
-        <div class="aaru-marquee-track">
-            <span class="aaru-marquee-item">Two-Tower Neural Net</span>
-            <span class="aaru-marquee-item text-outline">Household DMU</span>
-            <span class="aaru-marquee-item">Bass Diffusion ODE</span>
-            <span class="aaru-marquee-item text-outline">1.47Cr DuckDB Shards</span>
-            <span class="aaru-marquee-item">Gemini 2.5 Grounded</span>
-            <span class="aaru-marquee-item text-outline">Continuous Self-Learning</span>
-            <span class="aaru-marquee-item">Two-Tower Neural Net</span>
-            <span class="aaru-marquee-item text-outline">Household DMU</span>
-            <span class="aaru-marquee-item">Bass Diffusion ODE</span>
-            <span class="aaru-marquee-item text-outline">1.47Cr DuckDB Shards</span>
-            <span class="aaru-marquee-item">Gemini 2.5 Grounded</span>
-            <span class="aaru-marquee-item text-outline">Continuous Self-Learning</span>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # -------------------------------------------------------------------------
-    # SECTION 1: PRODUCT VALUE PROPOSITION & PARADIGM SHIFT (HOVER-WIPE LISTS)
-    # -------------------------------------------------------------------------
-    st.markdown("""
-    <div style="margin-bottom: 24px;">
-        <span class="pill">THE PARADIGM SHIFT</span>
-        <h2 style="font-size: 1.85rem; font-weight: 700; margin: 10px 0 6px 0; letter-spacing: -0.025em; color: #ffffff;">
-            Why Legacy Market Research Fails Indian Founders &amp; D2C Brands
-        </h2>
-        <p style="color: #9a9a9a; font-size: 0.95rem; margin: 0;">
-            Traditional focus groups and phone surveys measure aspirational intent, not pocketbook reality. Here is how AARU rewrites market intelligence.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    col_old, col_new = st.columns(2)
-    with col_old:
-        st.markdown("""
-        <div class="glass-card" style="height: 100%; border-color: rgba(248, 113, 113, 0.25);">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-                <h3 style="margin: 0; font-size: 1.12rem; font-weight: 600; color: #f87171;">The Broken Past: Legacy Research Agencies</h3>
-            </div>
-            <ul class="wipe-list">
-                <li><div class="wipe-inner"><b>Agonizing Delays:</b> 8 to 12 weeks of field recruitment, manual question forms, and human transcription.</div></li>
-                <li><div class="wipe-inner"><b>Extortionate Pricing:</b> ₹25 Lakhs to ₹1 Crore per single product research report.</div></li>
-                <li><div class="wipe-inner"><b>Microscopic Sample:</b> Typically just 200–500 urban respondents, completely ignoring Bharat / Tier-2/3 nuances.</div></li>
-                <li><div class="wipe-inner"><b>Social Desirability Bias:</b> Respondents claim they will buy premium perfumes or tech to please the interviewer, then abandon at checkout.</div></li>
-                <li><div class="wipe-inner"><b>Blind to Indian Household DMU:</b> Ignores joint family financial gatekeepers, cash-flow friction, and UPI payment psychology.</div></li>
-                <li><div class="wipe-inner"><b>Sugar-Coated Reports:</b> Agencies deliver flattering slides to preserve consulting retainer fees rather than warning founders of fatal flaws.</div></li>
-            </ul>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with col_new:
-        st.markdown("""
-        <div class="glass-card" style="height: 100%; border-color: rgba(255, 255, 255, 0.26);">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-                <h3 style="margin: 0; font-size: 1.12rem; font-weight: 600; color: #ffffff;">The Future: AARU Cognitive Simulation Engine</h3>
-            </div>
-            <ul class="wipe-list">
-                <li><div class="wipe-inner"><b>Instant In-Silicon Testing:</b> 20 seconds to run 10,000 synthetic Indian consumers across all socio-economic deciles.</div></li>
-                <li><div class="wipe-inner"><b>Fraction of Compute Cost:</b> &lt; ₹500 equivalent compute versus massive enterprise research budgets.</div></li>
-                <li><div class="wipe-inner"><b>Statistically Valid Scale:</b> Sampled directly from our 14.7 Million columnar DuckDB persona database with NCO/NSSO census weights.</div></li>
-                <li><div class="wipe-inner"><b>Grounded Microeconomic Physics:</b> Dual-sigmoid household spending autonomy curves determine real buying decisions.</div></li>
-                <li><div class="wipe-inner"><b>Live Competitor Grounding:</b> Google Gemini 2.5 audits current market pricing, reviews, and substitutes in real-time.</div></li>
-                <li><div class="wipe-inner"><b>Brutal Truth Reality Check:</b> Unfiltered, unvarnished critique detailing exact unit-economic traps and concrete corrective remedies.</div></li>
-            </ul>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("<div style='margin-top: 44px;'></div>", unsafe_allow_html=True)
-
-    # -------------------------------------------------------------------------
-    # SECTION 2: FOUNDING ENGINEERING TEAM
-    # -------------------------------------------------------------------------
-    st.markdown("""
-    <div style="margin-bottom: 24px;">
-        <span class="pill">THE BUILDERS</span>
-        <h2 style="font-size: 1.85rem; font-weight: 700; margin: 10px 0 6px 0; letter-spacing: -0.025em; color: #ffffff;">
-            Core Founding Engineering Team
-        </h2>
-        <p style="color: #9a9a9a; font-size: 0.95rem; margin: 0;">
-            Architects behind AARU's Two-Tower Neural Backbone, Columnar Synthetic Database, and Indian Household DMU Economics.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    team_col1, team_col2 = st.columns(2)
-
-    with team_col1:
-        st.markdown(f"""
-        <div class="team-card">
-            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-                <div style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;">
-                    {MALE_AVATAR_SVG}
-                </div>
-                <div>
-                    <h3 style="margin: 0; font-size: 1.3rem; font-weight: 600; color: #ffffff;">Ravikant Upadhyay</h3>
-                    <div style="color: #d8d8d8; font-size: 0.85rem; font-weight: 500; margin-top: 2px;">Founding AI Architect &amp; Deep Learning Lead</div>
-                    <div style="font-size: 0.75rem; color: #8e8e8e; margin-top: 2px;">Deep Learning Systems &amp; Representation Learning</div>
-                </div>
-            </div>
-            <p style="color: #9a9a9a; font-size: 0.88rem; line-height: 1.65; margin-bottom: 16px;">
-                Designed AARU's 1,281,566-parameter Dense Two-Tower Neural Network, 6 cognitive facet encoders (Financial, Sensory, Cultural, Utility, Risk, Brand), and vectorized DuckDB persona retrieval engine. Pioneered continuous online gradient self-learning so the model autonomously adapts weights on every real-world user query.
-            </p>
-            <div style="margin-bottom: 16px;">
-                <span class="pill">Two-Tower Net</span>
-                <span class="pill">PyTorch MoE</span>
-                <span class="pill">DuckDB Engine</span>
-                <span class="pill">Continuous Learning</span>
-            </div>
-            <div style="font-size: 0.8rem; font-weight: 500; display: flex; gap: 14px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; flex-wrap: wrap;">
-                <a href="mailto:raaylucifer1@gmail.com" style="color: #ffffff; text-decoration: none;">Email ↗</a>
-                <a href="https://github.com/raaylucifer1-netizen" target="_blank" style="color: #d8d8d8; text-decoration: none;">GitHub ↗</a>
-                <a href="https://www.linkedin.com/in/ravikant-upadhyay-385171370/" target="_blank" style="color: #d8d8d8; text-decoration: none;">LinkedIn ↗</a>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with team_col2:
-        st.markdown(f"""
-        <div class="team-card">
-            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-                <div style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;">
-                    {FEMALE_AVATAR_SVG}
-                </div>
-                <div>
-                    <h3 style="margin: 0; font-size: 1.3rem; font-weight: 600; color: #ffffff;">Kashish Kumari</h3>
-                    <div style="color: #d8d8d8; font-size: 0.85rem; font-weight: 500; margin-top: 2px;">Chief Product &amp; Behavioral Economics Lead</div>
-                    <div style="font-size: 0.75rem; color: #8e8e8e; margin-top: 2px;">Quantitative Consumer Economist • Indian Retail Physics</div>
-                </div>
-            </div>
-            <p style="color: #9a9a9a; font-size: 0.88rem; line-height: 1.65; margin-bottom: 16px;">
-                Formulated the continuous dual-sigmoid Indian Household Decision-Making Unit (DMU) equations, micro-demographic GTM channel mapping, and Bass Innovation Diffusion mechanics. Architect of the live Google Gemini web intelligence competitor audit and unvarnished commercial brutal truth critique framework.
-            </p>
-            <div style="margin-bottom: 16px;">
-                <span class="pill">Household DMU</span>
-                <span class="pill">Bass Diffusion</span>
-                <span class="pill">Gemini Grounding</span>
-                <span class="pill">Brutal Reality Check</span>
-            </div>
-            <div style="font-size: 0.8rem; font-weight: 500; display: flex; gap: 14px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; flex-wrap: wrap;">
-                <a href="mailto:kumarikashish627@gmail.com" style="color: #ffffff; text-decoration: none;">Email ↗</a>
-                <a href="https://github.com/kumarikashish627" target="_blank" style="color: #d8d8d8; text-decoration: none;">GitHub ↗</a>
-                <a href="https://www.linkedin.com/in/kashish-kumari-460388373?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="color: #d8d8d8; text-decoration: none;">LinkedIn ↗</a>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("<div style='margin-top: 44px;'></div>", unsafe_allow_html=True)
-
-    # -------------------------------------------------------------------------
-    # SECTION 3: PLATFORM ARCHITECTURE (THE 6 STRATEGIC PILLARS)
-    # -------------------------------------------------------------------------
-    st.markdown("""
-    <div style="margin-bottom: 24px;">
-        <span class="pill">DEEP CAPABILITIES</span>
-        <h2 style="font-size: 1.85rem; font-weight: 700; margin: 10px 0 6px 0; letter-spacing: -0.025em; color: #ffffff;">
-            Strategic Platform Architecture: The 6-Pillar Decision Engine
-        </h2>
-        <p style="color: #9a9a9a; font-size: 0.95rem; margin: 0;">
-            A holistic, mathematically grounded market intelligence stack engineered specifically for the Indian consumer economy.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    feat_c1, feat_c2, feat_c3 = st.columns(3)
-
-    with feat_c1:
-        st.markdown("""
-        <div class="feature-card">
-            <div style="font-family: var(--font-display); font-size: 1.5rem; color: #ffffff; margin-bottom: 10px;">01</div>
-            <h4 style="margin: 0 0 6px 0; font-size: 1.08rem; color: #ffffff; font-weight: 600;">1. Perception &amp; Sentiment Tower</h4>
-            <div style="font-size: 0.74rem; color: #d8d8d8; font-weight: 500; margin-bottom: 10px;">PyTorch Two-Tower • Cross-Attention</div>
-            <p style="font-size: 0.84rem; color: #9a9a9a; line-height: 1.6; margin: 0;">
-                Calculates semantic-psychological resonance between product attributes and 6 latent consumer facets (Financial, Sensory, Cultural, Utility, Risk, Brand). Yields predicted star ratings, sentiment polarity, and NPS distribution.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown("""
-        <div class="feature-card">
-            <div style="font-family: var(--font-display); font-size: 1.5rem; color: #ffffff; margin-bottom: 10px;">04</div>
-            <h4 style="margin: 0 0 6px 0; font-size: 1.08rem; color: #ffffff; font-weight: 600;">4. Bass Diffusion Dynamics</h4>
-            <div style="font-size: 0.74rem; color: #d8d8d8; font-weight: 500; margin-bottom: 10px;">Analytical S-Curve • Viral Velocity</div>
-            <p style="font-size: 0.84rem; color: #9a9a9a; line-height: 1.6; margin: 0;">
-                Models 24-month adoption velocity using continuous innovation (p) and imitation (q) physics. Analytically projects peak growth month, inflection timing, and viral word-of-mouth momentum.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with feat_c2:
-        st.markdown("""
-        <div class="feature-card">
-            <div style="font-family: var(--font-display); font-size: 1.5rem; color: #ffffff; margin-bottom: 10px;">02</div>
-            <h4 style="margin: 0 0 6px 0; font-size: 1.08rem; color: #ffffff; font-weight: 600;">2. Micro-Demographics &amp; GTM</h4>
-            <div style="font-size: 0.74rem; color: #d8d8d8; font-weight: 500; margin-bottom: 10px;">Tier 1/2/3 Split • Multi-Channel Fit</div>
-            <p style="font-size: 0.84rem; color: #9a9a9a; line-height: 1.6; margin: 0;">
-                Dissects purchase intent across Indian urban tiers (Metros vs Tier-2 vs Tier-3), age brackets, and gender cohorts. Recommends channel allocations: Quick-Commerce, Brand D2C, Amazon/Flipkart, or Offline MBOs.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown("""
-        <div class="feature-card">
-            <div style="font-family: var(--font-display); font-size: 1.5rem; color: #ffffff; margin-bottom: 10px;">05</div>
-            <h4 style="margin: 0 0 6px 0; font-size: 1.08rem; color: #ffffff; font-weight: 600;">5. Brutal Reality Check Engine</h4>
-            <div style="font-size: 0.74rem; color: #f87171; font-weight: 500; margin-bottom: 10px;">Unvarnished Truth • Unit Economic Traps</div>
-            <p style="font-size: 0.84rem; color: #9a9a9a; line-height: 1.6; margin: 0;">
-                Zero agency flattery. Identifies fatal flaws in pricing, margin cannibalization, trust deficits, and gatekeeper resistance, followed by prioritized, actionable operational fixes.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    with feat_c3:
-        st.markdown("""
-        <div class="feature-card">
-            <div style="font-family: var(--font-display); font-size: 1.5rem; color: #ffffff; margin-bottom: 10px;">03</div>
-            <h4 style="margin: 0 0 6px 0; font-size: 1.08rem; color: #ffffff; font-weight: 600;">3. Household DMU &amp; Payment Physics</h4>
-            <div style="font-size: 0.74rem; color: #34d399; font-weight: 500; margin-bottom: 10px;">Dual-Sigmoid Autonomy • UPI vs EMI</div>
-            <p style="font-size: 0.84rem; color: #9a9a9a; line-height: 1.6; margin: 0;">
-                Models the real Indian home: autonomous spending limits for dependents, primary breadwinner veto power, and realistic payment splits (UPI, NetBanking, COD vs Financed Credit).
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown("""
-        <div class="feature-card">
-            <div style="font-family: var(--font-display); font-size: 1.5rem; color: #ffffff; margin-bottom: 10px;">06</div>
-            <h4 style="margin: 0 0 6px 0; font-size: 1.08rem; color: #ffffff; font-weight: 600;">6. Live Web Grounding &amp; Self-Learning</h4>
-            <div style="font-size: 0.74rem; color: #d8d8d8; font-weight: 500; margin-bottom: 10px;">Google Gemini 2.5 • Continuous Gradients</div>
-            <p style="font-size: 0.84rem; color: #9a9a9a; line-height: 1.6; margin: 0;">
-                Connects directly to live internet intelligence via Google Gemini API to benchmark real-time competitors. Background online gradients update model weights on every newly queried category.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("<div style='margin-top: 40px;'></div>", unsafe_allow_html=True)
-
-    # -------------------------------------------------------------------------
-    # SECTION 4: INTERACTIVE DEMO CTA BLOCK
-    # -------------------------------------------------------------------------
-    st.markdown("""
-    <div style="background: #0a0a0b; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 36px 32px; text-align: center;">
-        <span class="pill">INTERACTIVE SANDBOX</span>
-        <h2 style="font-size: 2rem; font-weight: 600; margin: 14px 0 8px 0; letter-spacing: -0.03em; color: #ffffff;">
-            Ready to Put Your Product Concept to the Ultimate Test?
-        </h2>
-        <p style="color: #9a9a9a; font-size: 0.98rem; max-width: 680px; margin: 0 auto 8px auto; line-height: 1.6;">
-            Benchmark luxury perfumes, wearable tech, electric mobility, FMCG items, or custom products against 10,000 synthetic Indian consumers in 20 seconds.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("<div style='margin-top: 14px;'></div>", unsafe_allow_html=True)
-    c_btn1, c_btn2, c_btn3 = st.columns([1.2, 1.8, 1.2])
-    with c_btn2:
-        st.button(
-            "Launch Product Testing Simulator / Live Demo",
-            type="primary",
-            use_container_width=True,
-            key="center_demo_btn",
-            on_click=set_nav_to_simulator
-        )
-
-    st.markdown("<div style='margin-top: 52px;'></div>", unsafe_allow_html=True)
-
-    # -------------------------------------------------------------------------
-    # SECTION 5: TEAM AARU CONTACT US & ENTERPRISE
-    # -------------------------------------------------------------------------
-    st.markdown("""
-    <div style="margin-bottom: 20px;">
-        <span class="pill">GET IN TOUCH</span>
-        <h2 style="font-size: 1.85rem; font-weight: 700; margin: 10px 0 6px 0; letter-spacing: -0.025em; color: #ffffff;">
-            Contact Team AARU
-        </h2>
-        <p style="color: #9a9a9a; font-size: 0.95rem; margin: 0;">
-            Partner with us for enterprise custom cohort simulation, private air-gapped on-premise deployments, or high-throughput API integration.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    contact_c1, contact_c2 = st.columns([1.3, 1])
-
-    with contact_c1:
-        st.markdown('<div class="contact-card">', unsafe_allow_html=True)
-        st.subheader("Send an Enterprise Inquiry")
-        with st.form("contact_form"):
-            name = st.text_input("Your Name / Founder Name *", placeholder="e.g. Priyanshu Sharma")
-            work_email = st.text_input("Work Email Address *", placeholder="e.g. founder@company.in")
-            company = st.text_input("Company / Brand Name", placeholder="e.g. KAS Fragrances Ltd.")
-            inquiry_type = st.selectbox(
-                "Inquiry Category:",
-                [
-                    "Enterprise Product Simulation (Custom SKUs)",
-                    "Custom Persona Population Generation (Tier 3/Rural Cohorts)",
-                    "Air-Gapped On-Premise VPC Deployment",
-                    "Strategic Research & Academic Collaboration",
-                    "General Question / Press"
-                ]
-            )
-            message = st.text_area(
-                "Project Context / Requirements",
-                placeholder="Describe your product category, target price tier, and what specific validation you need...",
-                height=110
-            )
-            submitted = st.form_submit_button("Send Inquiry to Team AARU", use_container_width=True)
-            if submitted:
-                if name and work_email:
-                    st.success("Thank you. Team AARU enterprise solutions will reach out within 4 business hours.")
-                else:
-                    st.error("Please provide both your name and email address.")
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    with contact_c2:
-        st.markdown('<div class="contact-card">', unsafe_allow_html=True)
-        st.subheader("Direct Founder Channel")
-        st.caption("Open Ravikant Upadhyay's direct communications channel:")
-
-        h_profile = CONTACT_DIRECTORY["Ravikant Upadhyay (AI Systems Lead)"]
-
-        st.html(f'''
-<div class="sidebar-profile-card" style="margin-top: 10px; margin-bottom: 14px;">
-<div class="profile-header">
-<span style="padding: 0;">{h_profile['avatar_svg']}</span>
-<div>
-<div class="profile-name">{h_profile['name']}</div>
-<div class="profile-badge">{h_profile['role_badge']}</div>
-</div>
-</div>
-<div class="profile-title">{h_profile['title']}</div>
-</div>
-''')
-
-        fc1, fc2, fc3 = st.columns(3)
-        with fc1:
-            st.link_button(
-                "Email",
-                url=f"mailto:{h_profile['email']}?subject=Enterprise Inquiry for AARU - {h_profile['name']}",
-                use_container_width=True
-            )
-        with fc2:
-            st.link_button(
-                "LinkedIn",
-                url=h_profile['linkedin'],
-                use_container_width=True
-            )
-        with fc3:
-            st.link_button(
-                "GitHub",
-                url=h_profile['github'],
-                use_container_width=True
-            )
-
-        st.html(f'''
-<div style="margin: 10px 0 4px 0; font-size: 0.72rem; color: #9a9a9a;">
-Active Target: <code style="color: #ffffff; background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 4px;">{h_profile['email']}</code>
-</div>
-''')
-        st.markdown('</div>', unsafe_allow_html=True)
-
-    st.markdown("""
-    <div style="margin-top: 48px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; text-align: center; font-size: 0.78rem; color: #737373;">
-        © 2026 AARU INDIA • Universal AI Market Intelligence &amp; Consumer Cognition Simulation Engine • All Rights Reserved.
-    </div>
-    """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
 # APP HEADER & TOP NAVIGATION BAR
@@ -1421,34 +948,20 @@ Active Target: <code style="color: #ffffff; background: rgba(255, 255, 255, 0.08
 render_top_navbar()
 
 # -----------------------------------------------------------------------------
-# TAB 0: HOME & PLATFORM OVERVIEW (LANDING PAGE)
+# TAB 1: UNIVERSAL MARKET PREDICTOR (PURE TESTING WORKSPACE)
 # -----------------------------------------------------------------------------
-if nav_choice == "🏠 Home & Platform Overview":
-    render_home_page()
-
-# -----------------------------------------------------------------------------
-# TAB 1: UNIVERSAL MARKET PREDICTOR (5-PILLAR LAUNCH ENGINE)
-# -----------------------------------------------------------------------------
-elif nav_choice == "🔮 Universal Market Predictor":
-    col_back, _ = st.columns([1, 4])
-    with col_back:
-        st.button(
-            "← Back to Platform Overview",
-            key="back_to_home_btn",
-            on_click=set_nav_to_home
-        )
-
+if nav_choice == "🔮 Universal Market Predictor":
     st.markdown("""
     <div class="hero-banner">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
             <div>
-                <span class="pill pill-purple">COGNITIVE TWO-TOWER ENGINE</span>
-                <span class="pill pill-blue">DUCKDB 1.47 CR SAMPLE</span>
-                <span class="pill pill-green">GEMINI 3.5 LIVE GROUNDED</span>
-                <h1 style="margin: 10px 0 6px 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em;">
-                    Universal Market Adoption & Price Elasticity
+                <span class="pill">COGNITIVE TWO-TOWER ENGINE</span>
+                <span class="pill">DUCKDB 1.47 CR SAMPLE</span>
+                <span class="pill">GEMINI 3.5 LIVE GROUNDED</span>
+                <h1 style="margin: 10px 0 6px 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: #ffffff;">
+                    Universal Market Adoption &amp; Price Elasticity
                 </h1>
-                <p style="margin: 0; color: #94a3b8; font-size: 0.95rem; max-width: 780px;">
+                <p style="margin: 0; color: #9a9a9a; font-size: 0.94rem; max-width: 780px;">
                     Predict adoption velocity, cash vs financed demand, local price elasticity, and competitive positioning across 14.7 Million Indian synthetic consumer profiles.
                 </p>
             </div>
@@ -1878,30 +1391,15 @@ elif nav_choice == "🔮 Universal Market Predictor":
 
         else:
             st.markdown("""
-            <div class="glass-card" style="text-align: center; padding: 56px 36px; margin-top: 10px;">
-                <div style="font-size: 3.2rem; margin-bottom: 14px;">🔮</div>
-                <h2 style="font-size: 1.65rem; font-weight: 800; color: #f8fafc; margin-bottom: 8px;">
-                    AARU In-Silicon Market Simulation Ready
-                </h2>
-                <p style="color: #94a3b8; font-size: 0.96rem; max-width: 640px; margin: 0 auto 28px auto; line-height: 1.65;">
-                    Zero hardcoded presets. Select your target <b>Industry</b>, <b>Category</b>, and <b>Subcategory</b> on the left to reveal dynamic specification fields. Enter your custom product identity, target price bracket, and strategic context, then click <b>'🚀 Run In-Silicon Market Simulation'</b>.
-                </p>
-                <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                    <div style="background: #0d0d0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; text-align: left; max-width: 250px;">
-                        <div style="color: #ffffff; font-weight: 600; font-size: 0.88rem;">1. Micro-Demographics &amp; GTM</div>
-                        <div style="font-size: 0.78rem; color: #9a9a9a; margin-top: 4px;">Metros vs Tier-2 vs Tier-3 penetration and optimal channel allocation.</div>
-                    </div>
-                    <div style="background: #0d0d0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; text-align: left; max-width: 250px;">
-                        <div style="color: #34d399; font-weight: 600; font-size: 0.88rem;">2. Household DMU &amp; Payment</div>
-                        <div style="font-size: 0.78rem; color: #9a9a9a; margin-top: 4px;">Dual-sigmoid family gatekeeper friction and cash/UPI vs EMI demand.</div>
-                    </div>
-                    <div style="background: #0d0d0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; text-align: left; max-width: 250px;">
-                        <div style="color: #f87171; font-weight: 600; font-size: 0.88rem;">3. Unvarnished Brutal Truth</div>
-                        <div style="font-size: 0.78rem; color: #9a9a9a; margin-top: 4px;">Real-time Gemini competitor audit and fatal unit-economic traps.</div>
-                    </div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+<div class="glass-card" style="text-align: center; padding: 48px 28px; margin-top: 10px;">
+<div style="font-size: 1.05rem; font-weight: 600; color: #ffffff; margin-bottom: 6px;">
+Simulation Results Panel
+</div>
+<p style="color: #9a9a9a; font-size: 0.9rem; max-width: 520px; margin: 0 auto; line-height: 1.55;">
+Configure your product details and pricing on the left, then click <b>Run In-Silicon Market Simulation</b> to view demand curves, adoption forecasts, and competitor analysis.
+</p>
+</div>
+""", unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
 # TAB 2: LIVE PERSONA INTERVIEW (QUALITATIVE VOICE INTERROGATION)

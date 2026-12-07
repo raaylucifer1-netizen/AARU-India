@@ -97,10 +97,18 @@ st.markdown("""
         margin-right: 0 !important;
         width: calc(100% - var(--sidebar-w, 256px)) !important;
         max-width: calc(100% - var(--sidebar-w, 256px)) !important;
-        padding: 2rem 2.4rem 3.5rem 2.4rem !important;
+        padding: 1.5rem 2.4rem 3.5rem 2.4rem !important;
         position: relative;
         z-index: 2;
         transition: margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"] > div:has(.st-key-aaru_sidebar),
+    [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"] > div:has(.mobile-studio-bar),
+    [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"] > div.st-key-mobile_menu_toggle {
+        height: 0 !important;
+        min-height: 0 !important;
+        margin-bottom: -1rem !important;
+        overflow: visible !important;
     }
 
     html, body, [class*="css"] {
@@ -791,8 +799,8 @@ st.markdown("""
         height: 100vh !important;
         height: 100dvh !important;
         width: var(--sidebar-w, 256px) !important;
-        background: #070709 !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.11) !important;
+        background: linear-gradient(180deg, #0e0e13 0%, #08080b 100%) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
         padding: 18px 14px 16px 14px !important;
         display: flex !important;
         flex-direction: column !important;
@@ -1076,7 +1084,7 @@ st.markdown("""
         margin: 0 auto;
     }
 
-    /* Mobile Header & Drawer Trigger (Hidden on Desktop >= 901px) */
+    /* Mobile Header & Drawer Trigger (Hidden on Desktop >= 769px) */
     .mobile-studio-bar {
         display: none;
     }
@@ -1084,7 +1092,7 @@ st.markdown("""
         display: none !important;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 768px) {
         .main .block-container,
         [data-testid="stMainBlockContainer"] {
             margin-left: 0 !important;
@@ -1288,7 +1296,7 @@ def render_top_navbar():
         """
 
     mobile_drawer_css = f"""
-    @media (max-width: 900px) {{
+    @media (max-width: 768px) {{
         .st-key-aaru_sidebar {{
             width: 260px !important;
             transform: translateX({"0" if mobile_open else "-105%"}) !important;
@@ -1465,7 +1473,6 @@ if nav_choice == "🔮 Universal Market Predictor":
     col_input, col_view = st.columns([1, 2.2])
 
     with col_input:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
         st.subheader("Universal Product Studio")
         st.caption("Layer 1 & 2: Progressive Industry Cascade & Dynamic Attribute Engine")
         wf_origin = st.session_state.get("workflow_origin")
@@ -1567,7 +1574,6 @@ if nav_choice == "🔮 Universal Market Predictor":
             )
 
         sim_button = st.button("🚀 Run In-Silicon Market Simulation", type="primary", use_container_width=True)
-        st.markdown('</div>', unsafe_allow_html=True)
 
     with col_view:
         if sim_button:
@@ -1915,7 +1921,6 @@ elif nav_choice == "💬 Live Persona Interview":
     col_p1, col_p2 = st.columns([1, 2])
 
     with col_p1:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
         st.subheader("1. Select Consumer Profile")
         persona_choice = st.selectbox("Active Persona:", list(exemplars.keys()), index=0)
         p_obj = exemplars[persona_choice]
@@ -1976,10 +1981,8 @@ elif nav_choice == "💬 Live Persona Interview":
             • NPS Segment: <b>{p_anchors['nps_segment']}</b>
         </div>
         """, unsafe_allow_html=True)
-        st.markdown('</div>', unsafe_allow_html=True)
 
     with col_p2:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
         st.subheader(f"💬 Live Dialogue with {p_obj.get('occupation')} ({p_obj.get('city')})")
 
         agent = QualitativePersonaAgent(p_obj, predictor)
@@ -2028,8 +2031,6 @@ elif nav_choice == "💬 Live Persona Interview":
                 st.session_state["chat_history"] = []
                 st.rerun()
 
-        st.markdown('</div>', unsafe_allow_html=True)
-
 # -----------------------------------------------------------------------------
 # TAB 3: SYNTHETIC FOCUS GROUP (BOARDROOM SIMULATION)
 # -----------------------------------------------------------------------------
@@ -2050,7 +2051,6 @@ elif nav_choice == "👥 Synthetic Focus Group":
     col_fg1, col_fg2 = st.columns([1, 2.3])
 
     with col_fg1:
-        st.markdown('<div class="glass-card">', unsafe_allow_html=True)
         st.subheader("👥 Focus Group Setup")
 
         active_fg_prod = st.session_state.get("current_product")
@@ -2087,7 +2087,6 @@ elif nav_choice == "👥 Synthetic Focus Group":
         """, unsafe_allow_html=True)
 
         run_fg_btn = st.button("▶ Run Multi-Round Focus Group", use_container_width=True)
-        st.markdown('</div>', unsafe_allow_html=True)
 
     with col_fg2:
         if run_fg_btn:
@@ -2105,7 +2104,6 @@ elif nav_choice == "👥 Synthetic Focus Group":
             fg_res = st.session_state["last_fg"]
             rounds = fg_res.get("rounds_transcript", [])
 
-            st.markdown('<div class="glass-card">', unsafe_allow_html=True)
             st.subheader(f"🎙️ Transcript: {fg_res.get('product_evaluated', fg_product['name'])} (₹{fg_res.get('price_inr', fg_product['price_inr']):,.0f})")
 
             round_tabs = st.tabs([f"Round {i+1}" for i in range(len(rounds))])
@@ -2141,7 +2139,6 @@ elif nav_choice == "👥 Synthetic Focus Group":
                     st.markdown(f"<div style='font-size: 0.82rem; color: #cbd5e1; margin-top: 6px;'>• {d_pt}</div>", unsafe_allow_html=True)
                 st.markdown("</div>", unsafe_allow_html=True)
 
-            st.markdown('</div>', unsafe_allow_html=True)
         else:
             st.markdown("""
             <div class="glass-card" style="text-align: center; padding: 48px 32px;">
@@ -2172,7 +2169,6 @@ elif nav_choice == "📊 1.47Cr Database Explorer":
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
     c_f1, c_f2, c_f3 = st.columns(3)
     with c_f1:
         q_city = st.text_input("Filter by City", placeholder="e.g. Indore, Pune, Lucknow, Bengaluru")
@@ -2182,7 +2178,6 @@ elif nav_choice == "📊 1.47Cr Database Explorer":
         q_limit = st.slider("Records to Sample", 5, 50, 15)
 
     search_exec = st.button("🔍 Query DuckDB Shards", use_container_width=True)
-    st.markdown('</div>', unsafe_allow_html=True)
 
     if search_exec or "db_results" in st.session_state:
         if search_exec:

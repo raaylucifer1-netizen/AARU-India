@@ -1497,7 +1497,7 @@ section[id] {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 18px 22px;
+    padding: 12px 14px 12px 22px;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--border-subtle);
@@ -1536,7 +1536,8 @@ section[id] {
     justify-content: flex-end;
     flex: 1 1 320px;
     max-width: 100%;
-    min-height: 72px;
+    min-height: 62px;
+    margin-left: auto;
 }
 
 .sek-frame {
@@ -1572,8 +1573,8 @@ section[id] {
 
 .sek-svg {
     position: absolute;
-    left: 50%;
-    top: 50%;
+    left: 0;
+    top: 0;
     overflow: visible;
     filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)) drop-shadow(0 8px 8px rgba(0, 0, 0, 0.2));
     pointer-events: none;

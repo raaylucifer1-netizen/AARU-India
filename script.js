@@ -784,8 +784,8 @@ function initGooeySearch(fieldEl, onQueryChange) {
     const TEXT_INSET = 19 / SHUT;
     const WIDE = 360;
     const MAX_OPEN = 436;
-    const FRAME_X = 8;
-    const FRAME_Y = 10;
+    const FRAME_X = 4;
+    const FRAME_Y = 6;
 
     const THREAD = 1.1;
     const NECK_ANGLE = 0.85;
@@ -858,8 +858,8 @@ function initGooeySearch(fieldEl, onQueryChange) {
         const frameH = shut + FRAME_Y * 2;
         const r = Math.max(0, shut / 2 - 0.5);
         const snap = air * (0.35 + (stretch / 100) * 0.6);
-        const left = shut / 2 - openW / 2;
-        const right = openW / 2 - shut / 2;
+        const left = 0;
+        const right = openW - shut;
         const barLeft = shut + air;
 
         shape = { shut, body: shut / 2 - 0.5, r, left, right, gap: air, pitch: shut + air, snap, meet: snap * 0.6, openW, frameW, frameH, barLeft, lens, inset, tail };
@@ -869,17 +869,22 @@ function initGooeySearch(fieldEl, onQueryChange) {
 
         frameEl.style.width = `${Math.ceil(frameW)}px`;
         frameEl.style.height = `${Math.ceil(frameH)}px`;
+        stageEl.style.transformOrigin = "right center";
         stageEl.style.transform = `scale(${fit})`;
 
-        svgEl.setAttribute("viewBox", `${-frameW / 2} ${-frameH / 2} ${frameW} ${frameH}`);
+        const vbX = -(openW - shut / 2 + FRAME_X);
+        svgEl.setAttribute("viewBox", `${vbX} ${-frameH / 2} ${frameW} ${frameH}`);
+        svgEl.style.left = "0px";
+        svgEl.style.top = "0px";
         svgEl.style.width = `${frameW}px`;
         svgEl.style.height = `${frameH}px`;
-        svgEl.style.marginLeft = `${-frameW / 2}px`;
-        svgEl.style.marginTop = `${-frameH / 2}px`;
+        svgEl.style.marginLeft = "0px";
+        svgEl.style.marginTop = "0px";
 
+        skinsEl.setAttribute("transform", "scale(-1 1)");
         lensGlyphEl.setAttribute("transform", `translate(${-lens / 2} ${-lens / 2}) scale(${lens / 18})`);
 
-        fieldEl.style.left = `calc(50% - ${openW / 2}px + ${barLeft}px)`;
+        fieldEl.style.left = `${FRAME_X}px`;
         fieldEl.style.width = `${openW - barLeft}px`;
         fieldEl.style.height = `${shut}px`;
         fieldEl.style.marginTop = `${-shut / 2}px`;
@@ -889,7 +894,8 @@ function initGooeySearch(fieldEl, onQueryChange) {
         hitBtn.style.height = `${shut}px`;
         hitBtn.style.marginTop = `${-shut / 2}px`;
         hitBtn.style.borderRadius = `${r + 0.5}px`;
-        hitBtn.style.left = `calc(50% - ${shut / 2}px + ${open ? left : 0}px)`;
+        hitBtn.style.left = "auto";
+        hitBtn.style.right = `${FRAME_X}px`;
     }
 
     const pitchAt = (p, g) => {
@@ -1057,7 +1063,8 @@ function initGooeySearch(fieldEl, onQueryChange) {
         fieldEl.style.opacity = open ? "1" : "0";
         fieldEl.style.pointerEvents = open ? "auto" : "none";
         hitBtn.setAttribute("aria-label", open ? "Search" : "Open search");
-        hitBtn.style.left = `calc(50% - ${shape.shut / 2}px + ${open ? shape.left : 0}px)`;
+        hitBtn.style.left = "auto";
+        hitBtn.style.right = `${FRAME_X}px`;
         runSpring();
     }
 
@@ -1126,10 +1133,10 @@ function initGooeySearch(fieldEl, onQueryChange) {
     const publishLean = () => {
         leanRaf = 0;
         if (open || still) return;
-        const b = frameEl.getBoundingClientRect();
-        const k = b.width / (frameEl.offsetWidth || b.width) || 1;
-        const dx = (ptrX - (b.left + b.width * 0.5)) / (k * fit);
-        const dy = (ptrY - (b.top + b.height * 0.5)) / (k * fit);
+        const hr = hitBtn.getBoundingClientRect();
+        const k = hr.width / (hitBtn.offsetWidth || hr.width) || 1;
+        const dx = (ptrX - (hr.left + hr.width * 0.5)) / (k * fit);
+        const dy = (ptrY - (hr.top + hr.height * 0.5)) / (k * fit);
         const d = Math.hypot(dx, dy);
         const R = 110;
         if (d > R) {

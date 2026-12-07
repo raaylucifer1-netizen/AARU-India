@@ -942,6 +942,7 @@ st.markdown("""
 
     /* Sidebar Navigation Buttons (Expanded State) */
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button,
+    .st-key-sidebar_privacy_btn button,
     .st-key-sidebar_footer div.stLinkButton > a,
     .st-key-sidebar_role_min_btn button {
         position: relative !important;
@@ -962,6 +963,7 @@ st.markdown("""
         transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="secondary"],
+    .st-key-sidebar_privacy_btn button[kind="secondary"],
     .st-key-sidebar_footer div.stLinkButton > a,
     .st-key-sidebar_role_min_btn button {
         background: transparent !important;
@@ -969,6 +971,7 @@ st.markdown("""
         color: #b8b8be !important;
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="secondary"]:hover,
+    .st-key-sidebar_privacy_btn button[kind="secondary"]:hover,
     .st-key-sidebar_footer div.stLinkButton > a:hover,
     .st-key-sidebar_role_min_btn button:hover {
         background: rgba(255, 255, 255, 0.07) !important;
@@ -976,7 +979,8 @@ st.markdown("""
         color: #ffffff !important;
         transform: none !important;
     }
-    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="primary"] {
+    .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="primary"],
+    .st-key-sidebar_privacy_btn button[kind="primary"] {
         background: linear-gradient(180deg, #ffffff 0%, #ededed 100%) !important;
         border: 1px solid #ffffff !important;
         color: #050505 !important;
@@ -986,6 +990,7 @@ st.markdown("""
 
     /* Outline SVG Icon Mask (inherits text color cleanly) */
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
+    .st-key-sidebar_privacy_btn button::before,
     .st-key-sidebar_footer div.stLinkButton > a::before,
     .st-key-sidebar_role_min_btn button::before {
         content: "";
@@ -1003,6 +1008,7 @@ st.markdown("""
     }
     /* Expanded Right Chevron Indicator */
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::after,
+    .st-key-sidebar_privacy_btn button::after,
     .st-key-sidebar_footer div.stLinkButton > a::after {
         content: "";
         display: inline-block;
@@ -1017,6 +1023,7 @@ st.markdown("""
         transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
+    .st-key-sidebar_privacy_btn button:hover::after,
     .st-key-sidebar_footer div.stLinkButton > a:hover::after {
         opacity: 0.95;
         transform: translateX(2px);
@@ -1046,6 +1053,10 @@ st.markdown("""
     .st-key-sidebar_footer div.stLinkButton > a::before {
         -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_privacy_btn button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E");
     }
     .st-key-sidebar_role_min_btn button::before {
         -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
@@ -1182,6 +1193,9 @@ if "current_product" not in st.session_state:
 AARU_LOGO_SVG = '<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 49%27%3E%3Cpath d=%27M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z%27 fill=%27%239e9e9e%27/%3E%3Crect x=%270.5%27 y=%2718.5%27 width=%279%27 height=%2710%27 fill=%27%23ffffff%27/%3E%3Crect x=%2722%27 y=%2719.5%27 width=%279.5%27 height=%279.5%27 fill=%27%23ffffff%27/%3E%3C/svg%3E" alt="AARU" width="20" height="31" style="display:block;flex-shrink:0;" />'
 
 def set_nav(target_page: str):
+    curr = st.session_state.get("nav_radio", "🔮 Universal Market Predictor")
+    if target_page == "🔒 Privacy Policy" and curr != "🔒 Privacy Policy":
+        st.session_state["prev_nav_before_privacy"] = curr
     st.session_state["nav_radio"] = target_page
     st.session_state["mobile_sidebar_open"] = False
 
@@ -1220,6 +1234,7 @@ def render_top_navbar():
             overflow: visible !important;
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button,
+        .st-key-sidebar_privacy_btn button,
         .st-key-sidebar_footer div.stLinkButton > a,
         .st-key-sidebar_role_min_btn button {{
             width: 48px !important;
@@ -1233,6 +1248,9 @@ def render_top_navbar():
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button > div,
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button p,
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button span,
+        .st-key-sidebar_privacy_btn button > div,
+        .st-key-sidebar_privacy_btn button p,
+        .st-key-sidebar_privacy_btn button span,
         .st-key-sidebar_footer div.stLinkButton > a > div,
         .st-key-sidebar_footer div.stLinkButton > a p,
         .st-key-sidebar_footer div.stLinkButton > a span,
@@ -1245,6 +1263,7 @@ def render_top_navbar():
             overflow: hidden !important;
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
+        .st-key-sidebar_privacy_btn button::before,
         .st-key-sidebar_footer div.stLinkButton > a::before,
         .st-key-sidebar_role_min_btn button::before {{
             width: 20px !important;
@@ -1254,6 +1273,7 @@ def render_top_navbar():
         }}
         /* Hover Tooltips in Minimized Icon-Only Mode */
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::after,
+        .st-key-sidebar_privacy_btn button::after,
         .st-key-sidebar_footer div.stLinkButton > a::after,
         .st-key-sidebar_role_min_btn button::after {{
             position: absolute !important;
@@ -1281,6 +1301,7 @@ def render_top_navbar():
             transition: opacity 0.18s ease, transform 0.18s ease !important;
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
+        .st-key-sidebar_privacy_btn button:hover::after,
         .st-key-sidebar_footer div.stLinkButton > a:hover::after,
         .st-key-sidebar_role_min_btn button:hover::after {{
             opacity: 1 !important;
@@ -1291,6 +1312,7 @@ def render_top_navbar():
         .st-key-aaru_sidebar .st-key-sidebar_nav_2 button::after {{ content: "Focus Group" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_nav_3 button::after {{ content: "1.47Cr Data" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_nav_4 button::after {{ content: "Neural Net" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_privacy_btn button::after {{ content: "Privacy Policy" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_footer div.stLinkButton > a::after {{ content: "Corporate Site" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_role_min_btn button::after {{ content: "Viewing as: {active_role}" !important; }}
         """
@@ -1382,6 +1404,14 @@ def render_top_navbar():
             else:
                 st.html('<div class="sidebar-engine-pill"><span class="live-dot"></span><span>In-Silicon Engine Online</span></div>')
             st.link_button("Corporate Site", corp_url, use_container_width=True)
+            st.button(
+                "Privacy Policy",
+                key="sidebar_privacy_btn",
+                on_click=set_nav,
+                args=("🔒 Privacy Policy",),
+                use_container_width=True,
+                type="primary" if curr_page == "🔒 Privacy Policy" else "secondary",
+            )
 
 # -----------------------------------------------------------------------------
 # ACTIVE PAGE STATE ROUTING & WEBSITE WORKFLOW DEEP-LINK HANDLER
@@ -1394,6 +1424,7 @@ NAV_PARAM_MAP = {
     "focus_group": "👥 Synthetic Focus Group",
     "database": "📊 1.47Cr Database Explorer",
     "architecture": "🧠 Neural Network Architecture",
+    "privacy": "🔒 Privacy Policy",
 }
 
 if hasattr(st, "query_params"):
@@ -2267,3 +2298,258 @@ elif nav_choice == "🧠 Neural Network Architecture":
             </div>
         </div>
         """, unsafe_allow_html=True)
+
+# -----------------------------------------------------------------------------
+# TAB 6: PRIVACY POLICY (OPENAI-INSPIRED EDITORIAL READING VIEW)
+# -----------------------------------------------------------------------------
+elif nav_choice == "🔒 Privacy Policy":
+    prev_tab = st.session_state.get("prev_nav_before_privacy", "🔮 Universal Market Predictor")
+    try:
+        _host_hdr = st.context.headers.get("Host", "") if hasattr(st, "context") else ""
+    except Exception:
+        _host_hdr = ""
+    _priv_ext_url = "http://localhost:8000/privacy.html" if ("localhost" in _host_hdr or "127.0.0.1" in _host_hdr) else "https://aaru-india.vercel.app/privacy"
+
+    col_back, col_ext, col_pad = st.columns([1.2, 1.5, 4.3])
+    with col_back:
+        st.button("← Back to App", key="privacy_back_btn", on_click=set_nav, args=(prev_tab,), use_container_width=True)
+    with col_ext:
+        st.link_button("Open /privacy Page ↗", _priv_ext_url, use_container_width=True)
+
+    render_html("""
+<style>
+.aaru-privacy-shell {
+    max-width: 1080px;
+    margin: 18px auto 64px auto;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 768px);
+    gap: 52px;
+    align-items: start;
+}
+.aaru-privacy-toc {
+    position: sticky;
+    top: 28px;
+    padding: 8px 0;
+}
+.aaru-privacy-toc-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #84848f;
+    margin-bottom: 12px;
+    padding-left: 12px;
+}
+.aaru-privacy-toc a {
+    display: block;
+    padding: 7px 12px;
+    border-left: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #8e8e99;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+.aaru-privacy-toc a:hover {
+    color: #ffffff;
+    border-left-color: #ffffff;
+}
+.aaru-privacy-article {
+    max-width: 768px;
+    width: 100%;
+    line-height: 1.75;
+}
+.aaru-privacy-hero {
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    margin-bottom: 32px;
+}
+.aaru-privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.04);
+    color: #d4d4dc;
+    font-size: 0.76rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+.aaru-privacy-h1 {
+    font-size: 2.55rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+}
+.aaru-privacy-intro {
+    font-size: 1rem;
+    color: #b8b8c2;
+    margin: 0 0 12px 0;
+}
+.aaru-privacy-sec {
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+.aaru-privacy-sec:last-child {
+    border-bottom: none;
+}
+.aaru-privacy-sec h2 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+}
+.aaru-privacy-sec p {
+    font-size: 0.96rem;
+    color: #b8b8c2;
+    margin: 0 0 12px 0;
+}
+.aaru-privacy-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-left: 3px solid #ffffff;
+}
+.aaru-privacy-callout-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+}
+.aaru-privacy-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.aaru-privacy-list li {
+    position: relative;
+    padding-left: 16px;
+    color: #b8b8c2;
+    font-size: 0.95rem;
+}
+.aaru-privacy-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+}
+.aaru-privacy-list li strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+@media (max-width: 960px) {
+    .aaru-privacy-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .aaru-privacy-toc {
+        position: static;
+        padding: 14px;
+        border-radius: 12px;
+        background: #0c0c10;
+        border: 1px solid rgba(255,255,255,0.10);
+    }
+}
+</style>
+<div class="aaru-privacy-shell">
+    <aside class="aaru-privacy-toc">
+        <div class="aaru-privacy-toc-title">Contents</div>
+        <a href="#priv-confidentiality">1. Product Data Confidentiality</a>
+        <a href="#priv-collection">2. Information We Collect</a>
+        <a href="#priv-usage">3. How We Use Data</a>
+        <a href="#priv-disclosure">4. Disclosure</a>
+        <a href="#priv-retention">5. Retention &amp; Controls</a>
+        <a href="#priv-security">6. Security</a>
+        <a href="#priv-contact">7. Contact</a>
+    </aside>
+    <article class="aaru-privacy-article">
+        <div class="aaru-privacy-hero">
+            <div class="aaru-privacy-badge">Effective Date: December 2026</div>
+            <h1 class="aaru-privacy-h1">Privacy Policy</h1>
+            <p class="aaru-privacy-intro">At AARU India, we build intelligent market simulation and consumer intelligence tools designed to empower businesses and creators while strictly safeguarding user confidentiality.</p>
+            <p class="aaru-privacy-intro">This Privacy Policy outlines how we collect, process, store, and protect your personal information and proprietary product data across our website, applications, and services (“Services”).</p>
+        </div>
+        <section class="aaru-privacy-sec" id="priv-confidentiality">
+            <h2>1. Strict Confidentiality of Product Data &amp; Performance Reports (Zero Public Disclosure)</h2>
+            <div class="aaru-privacy-callout">
+                <div class="aaru-privacy-callout-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <div>
+                    <div style="font-weight:700;color:#ffffff;font-size:0.95rem;margin-bottom:3px;">100% Private &amp; Account-Isolated Guarantee</div>
+                    <p style="margin:0;font-size:0.9rem;color:#c8c8d2;">All product specifications, simulation inputs, and generated performance reports are 100% private, isolated to the user's account, and never made public.</p>
+                </div>
+            </div>
+            <ul class="aaru-privacy-list">
+                <li><strong>100% Private Workspace:</strong> Any product specifications, pricing models, market hypotheses, inputs, simulation parameters, or generated performance reports you create or upload on AARU India remain strictly private to your account.</li>
+                <li><strong>Never Made Public:</strong> We never publish, index, showcase, or expose your product data, test configurations, or generated reports to the public or any other user on the platform.</li>
+                <li><strong>No Unauthorized Commercial Sharing:</strong> Your proprietary business inputs and generated insights belong exclusively to you. You can trust AARU India to keep your strategic product data completely isolated and confidential.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="priv-collection">
+            <h2>2. Information We Collect</h2>
+            <ul class="aaru-privacy-list">
+                <li><strong>Account Information:</strong> Name, email address, login credentials, and billing or transaction records when you create an account.</li>
+                <li><strong>Product &amp; Simulation Inputs:</strong> Product specifications, target segment configurations, interrogation prompts, and test parameters entered during your sessions.</li>
+                <li><strong>Technical &amp; Usage Data:</strong> IP address, browser type, device details, session timestamps, and interaction logs collected automatically to maintain platform stability and security.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="priv-usage">
+            <h2>3. How We Use Your Information</h2>
+            <ul class="aaru-privacy-list">
+                <li>To run simulations, execute synthetic persona sessions, and generate accurate market adoption and performance reports solely for your account.</li>
+                <li>To authenticate your identity, secure your workspace, and prevent unauthorized access or misuse.</li>
+                <li>To maintain, debug, and improve overall system reliability and user experience without exposing individual user data.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="priv-disclosure">
+            <h2>4. Disclosure &amp; Third-Party Processing</h2>
+            <ul class="aaru-privacy-list">
+                <li>We do not sell, rent, or publicly distribute your personal data or product reports.</li>
+                <li>Limited data is processed only through trusted infrastructure and AI service providers (such as cloud hosting, database, and inference partners) strictly under confidentiality obligations solely to operate the Services.</li>
+                <li>Information may be disclosed only if legally required by valid government authorities or to protect the security and rights of our platform and users.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="priv-retention">
+            <h2>5. Data Retention &amp; Deletion Controls</h2>
+            <ul class="aaru-privacy-list">
+                <li><strong>User-Controlled Retention:</strong> Your saved product specifications and generated reports remain in your private workspace until you choose to delete them.</li>
+                <li><strong>Account &amp; Data Deletion:</strong> You can delete specific reports, clear session inputs, or request full account deletion at any time. Once deleted, records are permanently purged from active systems within 30 days (excluding legally mandated billing/audit records).</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="priv-security">
+            <h2>6. Data Security</h2>
+            <p>We implement industry-standard encryption in transit and at rest, strict access controls, and isolated tenant storage to protect your product specifications and reports against unauthorized access, alteration, or disclosure.</p>
+        </section>
+        <section class="aaru-privacy-sec" id="priv-contact">
+            <h2>7. Your Rights &amp; Contact</h2>
+            <p>You have the right to access, export, update, or permanently delete your personal and product data at any time from your account settings or by contacting our support team.</p>
+            <p><strong>Contact:</strong> support on <a href="https://aaru-india.vercel.app/#contact" target="_blank" style="color:#ffffff;text-decoration:underline;">aaru-india.vercel.app</a> · <a href="mailto:raaylucifer1@gmail.com" style="color:#ffffff;text-decoration:underline;">raaylucifer1@gmail.com</a></p>
+        </section>
+    </article>
+</div>
+""")

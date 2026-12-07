@@ -1321,8 +1321,8 @@ section[id] {
     width: 380px;
     min-width: 380px;
     max-width: 380px;
-    height: 380px;
-    min-height: 380px;
+    height: 320px;
+    min-height: 320px;
     align-self: center;
     background: #0a0a0c;
     border: 1px solid rgba(255, 255, 255, 0.11);
@@ -1330,7 +1330,7 @@ section[id] {
     padding: 34px 28px 28px 28px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9);
     transition: transform var(--transition-normal), border-color var(--transition-normal), background var(--transition-normal);
     cursor: default;
@@ -1373,8 +1373,7 @@ section[id] {
     font-weight: 400;
     color: var(--muted);
     line-height: 1.6;
-    margin-bottom: 24px;
-    min-height: 96px;
+    margin-bottom: 0;
 }
 
 .playcard-footer {

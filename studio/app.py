@@ -943,6 +943,7 @@ st.markdown("""
     /* Sidebar Navigation Buttons (Expanded State) */
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button,
     .st-key-sidebar_privacy_btn button,
+    .st-key-sidebar_terms_btn button,
     .st-key-sidebar_footer div.stLinkButton > a,
     .st-key-sidebar_role_min_btn button {
         position: relative !important;
@@ -964,6 +965,7 @@ st.markdown("""
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="secondary"],
     .st-key-sidebar_privacy_btn button[kind="secondary"],
+    .st-key-sidebar_terms_btn button[kind="secondary"],
     .st-key-sidebar_footer div.stLinkButton > a,
     .st-key-sidebar_role_min_btn button {
         background: transparent !important;
@@ -972,6 +974,7 @@ st.markdown("""
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="secondary"]:hover,
     .st-key-sidebar_privacy_btn button[kind="secondary"]:hover,
+    .st-key-sidebar_terms_btn button[kind="secondary"]:hover,
     .st-key-sidebar_footer div.stLinkButton > a:hover,
     .st-key-sidebar_role_min_btn button:hover {
         background: rgba(255, 255, 255, 0.07) !important;
@@ -980,7 +983,8 @@ st.markdown("""
         transform: none !important;
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button[kind="primary"],
-    .st-key-sidebar_privacy_btn button[kind="primary"] {
+    .st-key-sidebar_privacy_btn button[kind="primary"],
+    .st-key-sidebar_terms_btn button[kind="primary"] {
         background: linear-gradient(180deg, #ffffff 0%, #ededed 100%) !important;
         border: 1px solid #ffffff !important;
         color: #050505 !important;
@@ -991,6 +995,7 @@ st.markdown("""
     /* Outline SVG Icon Mask (inherits text color cleanly) */
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
     .st-key-sidebar_privacy_btn button::before,
+    .st-key-sidebar_terms_btn button::before,
     .st-key-sidebar_footer div.stLinkButton > a::before,
     .st-key-sidebar_role_min_btn button::before {
         content: "";
@@ -1009,6 +1014,7 @@ st.markdown("""
     /* Expanded Right Chevron Indicator */
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::after,
     .st-key-sidebar_privacy_btn button::after,
+    .st-key-sidebar_terms_btn button::after,
     .st-key-sidebar_footer div.stLinkButton > a::after {
         content: "";
         display: inline-block;
@@ -1024,6 +1030,7 @@ st.markdown("""
     }
     .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
     .st-key-sidebar_privacy_btn button:hover::after,
+    .st-key-sidebar_terms_btn button:hover::after,
     .st-key-sidebar_footer div.stLinkButton > a:hover::after {
         opacity: 0.95;
         transform: translateX(2px);
@@ -1057,6 +1064,10 @@ st.markdown("""
     .st-key-sidebar_privacy_btn button::before {
         -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E");
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E");
+    }
+    .st-key-sidebar_terms_btn button::before {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
     }
     .st-key-sidebar_role_min_btn button::before {
         -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
@@ -1194,7 +1205,7 @@ AARU_LOGO_SVG = '<img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/
 
 def set_nav(target_page: str):
     curr = st.session_state.get("nav_radio", "🔮 Universal Market Predictor")
-    if target_page == "🔒 Privacy Policy" and curr != "🔒 Privacy Policy":
+    if target_page in ("🔒 Privacy Policy", "📄 Terms of Use") and curr not in ("🔒 Privacy Policy", "📄 Terms of Use"):
         st.session_state["prev_nav_before_privacy"] = curr
     st.session_state["nav_radio"] = target_page
     st.session_state["mobile_sidebar_open"] = False
@@ -1235,6 +1246,7 @@ def render_top_navbar():
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button,
         .st-key-sidebar_privacy_btn button,
+        .st-key-sidebar_terms_btn button,
         .st-key-sidebar_footer div.stLinkButton > a,
         .st-key-sidebar_role_min_btn button {{
             width: 48px !important;
@@ -1251,6 +1263,9 @@ def render_top_navbar():
         .st-key-sidebar_privacy_btn button > div,
         .st-key-sidebar_privacy_btn button p,
         .st-key-sidebar_privacy_btn button span,
+        .st-key-sidebar_terms_btn button > div,
+        .st-key-sidebar_terms_btn button p,
+        .st-key-sidebar_terms_btn button span,
         .st-key-sidebar_footer div.stLinkButton > a > div,
         .st-key-sidebar_footer div.stLinkButton > a p,
         .st-key-sidebar_footer div.stLinkButton > a span,
@@ -1264,6 +1279,7 @@ def render_top_navbar():
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::before,
         .st-key-sidebar_privacy_btn button::before,
+        .st-key-sidebar_terms_btn button::before,
         .st-key-sidebar_footer div.stLinkButton > a::before,
         .st-key-sidebar_role_min_btn button::before {{
             width: 20px !important;
@@ -1274,6 +1290,7 @@ def render_top_navbar():
         /* Hover Tooltips in Minimized Icon-Only Mode */
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button::after,
         .st-key-sidebar_privacy_btn button::after,
+        .st-key-sidebar_terms_btn button::after,
         .st-key-sidebar_footer div.stLinkButton > a::after,
         .st-key-sidebar_role_min_btn button::after {{
             position: absolute !important;
@@ -1302,6 +1319,7 @@ def render_top_navbar():
         }}
         .st-key-aaru_sidebar div[class*="st-key-sidebar_nav_"] button:hover::after,
         .st-key-sidebar_privacy_btn button:hover::after,
+        .st-key-sidebar_terms_btn button:hover::after,
         .st-key-sidebar_footer div.stLinkButton > a:hover::after,
         .st-key-sidebar_role_min_btn button:hover::after {{
             opacity: 1 !important;
@@ -1313,6 +1331,7 @@ def render_top_navbar():
         .st-key-aaru_sidebar .st-key-sidebar_nav_3 button::after {{ content: "1.47Cr Data" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_nav_4 button::after {{ content: "Neural Net" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_privacy_btn button::after {{ content: "Privacy Policy" !important; }}
+        .st-key-aaru_sidebar .st-key-sidebar_terms_btn button::after {{ content: "Terms of Use" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_footer div.stLinkButton > a::after {{ content: "Corporate Site" !important; }}
         .st-key-aaru_sidebar .st-key-sidebar_role_min_btn button::after {{ content: "Viewing as: {active_role}" !important; }}
         """
@@ -1412,6 +1431,14 @@ def render_top_navbar():
                 use_container_width=True,
                 type="primary" if curr_page == "🔒 Privacy Policy" else "secondary",
             )
+            st.button(
+                "Terms of Use",
+                key="sidebar_terms_btn",
+                on_click=set_nav,
+                args=("📄 Terms of Use",),
+                use_container_width=True,
+                type="primary" if curr_page == "📄 Terms of Use" else "secondary",
+            )
 
 # -----------------------------------------------------------------------------
 # ACTIVE PAGE STATE ROUTING & WEBSITE WORKFLOW DEEP-LINK HANDLER
@@ -1425,6 +1452,7 @@ NAV_PARAM_MAP = {
     "database": "📊 1.47Cr Database Explorer",
     "architecture": "🧠 Neural Network Architecture",
     "privacy": "🔒 Privacy Policy",
+    "terms": "📄 Terms of Use",
 }
 
 if hasattr(st, "query_params"):
@@ -2549,6 +2577,231 @@ elif nav_choice == "🔒 Privacy Policy":
             <h2>7. Your Rights &amp; Contact</h2>
             <p>You have the right to access, export, update, or permanently delete your personal and product data at any time from your account settings or by contacting our support team.</p>
             <p><strong>Contact:</strong> support on <a href="https://aaru-india.vercel.app/#contact" target="_blank" style="color:#ffffff;text-decoration:underline;">aaru-india.vercel.app</a> · <a href="mailto:raaylucifer1@gmail.com" style="color:#ffffff;text-decoration:underline;">raaylucifer1@gmail.com</a></p>
+        </section>
+    </article>
+</div>
+""")
+
+# -----------------------------------------------------------------------------
+# TAB 7: TERMS OF USE (OPENAI-INSPIRED EDITORIAL READING VIEW)
+# -----------------------------------------------------------------------------
+elif nav_choice == "📄 Terms of Use":
+    prev_tab = st.session_state.get("prev_nav_before_privacy", "🔮 Universal Market Predictor")
+    try:
+        _host_hdr = st.context.headers.get("Host", "") if hasattr(st, "context") else ""
+    except Exception:
+        _host_hdr = ""
+    _terms_ext_url = "http://localhost:8000/terms.html" if ("localhost" in _host_hdr or "127.0.0.1" in _host_hdr) else "https://aaru-india.vercel.app/terms"
+
+    col_back, col_ext, col_pad = st.columns([1.2, 1.5, 4.3])
+    with col_back:
+        st.button("← Back to App", key="terms_back_btn", on_click=set_nav, args=(prev_tab,), use_container_width=True)
+    with col_ext:
+        st.link_button("Open /terms Page ↗", _terms_ext_url, use_container_width=True)
+
+    render_html("""
+<style>
+.aaru-privacy-shell {
+    max-width: 1080px;
+    margin: 18px auto 64px auto;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 768px);
+    gap: 52px;
+    align-items: start;
+}
+.aaru-privacy-toc {
+    position: sticky;
+    top: 28px;
+    padding: 8px 0;
+}
+.aaru-privacy-toc-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #84848f;
+    margin-bottom: 12px;
+    padding-left: 12px;
+}
+.aaru-privacy-toc a {
+    display: block;
+    padding: 7px 12px;
+    border-left: 1px solid rgba(255,255,255,0.12);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #8e8e99;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+.aaru-privacy-toc a:hover {
+    color: #ffffff;
+    border-left-color: #ffffff;
+}
+.aaru-privacy-article {
+    max-width: 768px;
+    width: 100%;
+    line-height: 1.75;
+}
+.aaru-privacy-hero {
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+    margin-bottom: 32px;
+}
+.aaru-privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.04);
+    color: #d4d4dc;
+    font-size: 0.76rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+.aaru-privacy-h1 {
+    font-size: 2.55rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+}
+.aaru-privacy-intro {
+    font-size: 1rem;
+    color: #b8b8c2;
+    margin: 0;
+}
+.aaru-privacy-sec {
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+.aaru-privacy-sec:last-child {
+    border-bottom: none;
+}
+.aaru-privacy-sec h2 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+}
+.aaru-privacy-sec p {
+    font-size: 0.96rem;
+    color: #b8b8c2;
+    margin: 0 0 12px 0;
+}
+.aaru-privacy-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.aaru-privacy-list li {
+    position: relative;
+    padding-left: 16px;
+    color: #b8b8c2;
+    font-size: 0.95rem;
+}
+.aaru-privacy-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+}
+.aaru-privacy-list li strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+@media (max-width: 960px) {
+    .aaru-privacy-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .aaru-privacy-toc {
+        position: static;
+        padding: 14px;
+        border-radius: 12px;
+        background: #0c0c10;
+        border: 1px solid rgba(255,255,255,0.10);
+    }
+}
+</style>
+<div class="aaru-privacy-shell">
+    <aside class="aaru-privacy-toc">
+        <div class="aaru-privacy-toc-title">Contents</div>
+        <a href="#terms-eligibility">1. Eligibility</a>
+        <a href="#terms-use">2. Permitted &amp; Prohibited Use</a>
+        <a href="#terms-ownership">3. Ownership &amp; Confidentiality</a>
+        <a href="#terms-disclaimer">4. AI Accuracy Disclaimer</a>
+        <a href="#terms-ip">5. Intellectual Property</a>
+        <a href="#terms-billing">6. Billing &amp; Termination</a>
+        <a href="#terms-liability">7. Liability &amp; Governing Law</a>
+        <a href="#terms-contact">8. Contact</a>
+    </aside>
+    <article class="aaru-privacy-article">
+        <div class="aaru-privacy-hero">
+            <div class="aaru-privacy-badge">Effective Date: December 2026</div>
+            <h1 class="aaru-privacy-h1">Terms of Use</h1>
+            <p class="aaru-privacy-intro">By accessing or using AARU India (aaru-india.vercel.app) and its market simulation and synthetic persona tools (“Services”), you agree to these Terms of Use and our Privacy Policy.</p>
+        </div>
+        <section class="aaru-privacy-sec" id="terms-eligibility">
+            <h2>1. Eligibility &amp; Account Responsibility</h2>
+            <ul class="aaru-privacy-list">
+                <li>You must be at least 18 years old (or have legal authority to act on behalf of a business/organization) to use our Services.</li>
+                <li>You must provide accurate registration details and keep your login credentials secure. You are responsible for all activity under your account.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-use">
+            <h2>2. Permitted &amp; Prohibited Use</h2>
+            <ul class="aaru-privacy-list">
+                <li><strong>Permitted:</strong> You may use AARU India to test product concepts, run consumer simulations, and generate internal market research reports.</li>
+                <li><strong>Prohibited:</strong> You agree not to: use the platform for illegal, fraudulent, or abusive activities; reverse-engineer, scrape, decompile, or extract our underlying models, datasets, or source code; or bypass rate limits, security safeguards, or resell/redistribute platform access without written permission.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-ownership">
+            <h2>3. Your Content &amp; Ownership</h2>
+            <ul class="aaru-privacy-list">
+                <li><strong>Full Ownership:</strong> You retain 100% ownership of all product specifications, prompts, and inputs (“Input”) you submit, as well as the simulation reports generated for your account (“Output”).</li>
+                <li><strong>Strict Confidentiality:</strong> Your Inputs and generated Outputs remain private to your workspace and are never published or shared with other users, as detailed in our Privacy Policy.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-disclaimer">
+            <h2>4. AI Simulation Accuracy &amp; Disclaimer</h2>
+            <ul class="aaru-privacy-list">
+                <li><strong>Probabilistic Insights:</strong> AARU India uses synthetic consumer profiles and AI models to simulate market behavior. Outputs are predictive estimates—not guaranteed real-world outcomes or legal/financial advice.</li>
+                <li><strong>Human Judgment:</strong> You should independently validate simulation insights before making major commercial or investment decisions.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-ip">
+            <h2>5. Intellectual Property</h2>
+            <p>All platform software, UI design, algorithms, branding, and logos belong exclusively to AARU India.</p>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-billing">
+            <h2>6. Subscriptions, Suspension &amp; Termination</h2>
+            <ul class="aaru-privacy-list">
+                <li>Paid plans or credits (if applicable) are billed as selected and may be canceled anytime before the next billing cycle.</li>
+                <li>We reserve the right to suspend or terminate accounts that violate these Terms or pose security risks to the platform.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-liability">
+            <h2>7. Limitation of Liability &amp; Governing Law</h2>
+            <ul class="aaru-privacy-list">
+                <li>Services are provided “as is” without warranties of uninterrupted availability. AARU India is not liable for indirect or consequential business losses arising from reliance on simulation outputs.</li>
+                <li>These Terms are governed by the laws of India, with exclusive jurisdiction in the courts of Bhopal, Madhya Pradesh.</li>
+            </ul>
+        </section>
+        <section class="aaru-privacy-sec" id="terms-contact">
+            <h2>8. Contact</h2>
+            <p>For questions regarding these Terms, contact <a href="mailto:support@aaruindia.com" style="color:#ffffff;text-decoration:underline;">support@aaruindia.com</a> (or via our <a href="https://aaru-india.vercel.app/#contact" target="_blank" style="color:#ffffff;text-decoration:underline;">official website support channel</a>).</p>
         </section>
     </article>
 </div>

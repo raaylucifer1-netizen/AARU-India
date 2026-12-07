@@ -749,13 +749,430 @@ function initTaxonomyExplorer() {
     });
 
     if (searchInput) {
-        searchInput.addEventListener("input", () => {
-            renderSectorGrid(searchInput.value);
-        });
+        initGooeySearch(searchInput, (q) => renderSectorGrid(q));
     }
 
     // Initial Instant Render
     renderSectorGrid("");
+}
+
+/**
+ * Gooey Search — Originkit vector-outline spring engine (Vanilla JS port).
+ * Single closed SVG path while joined; thins, snaps with retracting concave tips,
+ * and knits smoothly back together using 1/240s sub-stepped damped spring physics.
+ */
+function initGooeySearch(fieldEl, onQueryChange) {
+    const mount = document.getElementById("taxonomyGooeyMount");
+    const frameEl = document.getElementById("gooeySearchFrame");
+    const rulerEl = document.getElementById("gooeySearchRuler");
+    const stageEl = document.getElementById("gooeySearchStage");
+    const skinEl = document.getElementById("gooeySearchSkin");
+    const svgEl = document.getElementById("gooeySearchSvg");
+    const skinsEl = document.getElementById("gooeySkins");
+    const lensAtEl = document.getElementById("gooeyLensAt");
+    const lensLeanEl = document.getElementById("gooeyLensLean");
+    const lensGlyphEl = document.getElementById("gooeyLensGlyph");
+    const hitBtn = document.getElementById("gooeySearchBtn");
+    if (!mount || !frameEl || !rulerEl || !stageEl || !skinEl || !svgEl || !skinsEl || !lensAtEl || !lensLeanEl || !lensGlyphEl || !hitBtn) {
+        fieldEl.addEventListener("input", () => onQueryChange(fieldEl.value));
+        return;
+    }
+
+    const SHUT = 50;
+    const CORNER = SHUT / 2;
+    const LENS = 22 / SHUT;
+    const TEXT_INSET = 19 / SHUT;
+    const WIDE = 360;
+    const MAX_OPEN = 436;
+    const FRAME_X = 8;
+    const FRAME_Y = 10;
+
+    const THREAD = 1.1;
+    const NECK_ANGLE = 0.85;
+    const NECK_THIN = 1;
+    const FILLET = 0.5;
+    const WAIST_FROM = 0.15;
+
+    const TIP_W = 34;
+    const TIP_Z = 0.42;
+    const KNIT_W = 24;
+    const AIM_OPEN = 11;
+    const AIM_CLOSE = 6.5;
+    const STEP = 1 / 240;
+
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const n = (v) => v.toFixed(2);
+    const sayAt = (p) => clamp((p - 0.72) / 0.26, 0, 1);
+
+    const still = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (still) {
+        skinEl.style.transition = "none";
+        lensLeanEl.style.transition = "none";
+        lensGlyphEl.style.transition = "none";
+    }
+
+    const gap = 12;
+    const give = 50;
+    const stretch = 75;
+    const spring = 50;
+    const tune = clamp(spring, 0, 100) / 100;
+    const omega = 9 + tune * 8;
+    const zeta = 1 - tune * 0.42;
+    const stiff = omega * omega;
+    const drag = 2 * zeta * omega;
+
+    let open = false;
+    let press = false;
+    let lean = { x: 0, y: 0 };
+    let fit = 1;
+    let wordW = Math.ceil(rulerEl.offsetWidth) + 2;
+    let beatTimer = 0;
+    let restTimer = 0;
+    let rafAnim = 0;
+    let touch = false;
+
+    const coarseMq = window.matchMedia?.("(pointer: coarse)");
+    if (coarseMq) {
+        const readTouch = () => {
+            touch = coarseMq.matches;
+            if (touch) fieldEl.setAttribute("inputmode", "none");
+            else fieldEl.removeAttribute("inputmode");
+        };
+        readTouch();
+        coarseMq.addEventListener("change", readTouch);
+    }
+
+    const s = { aim: 0, p: 0, v: 0, joined: true, tip: 0, tipV: 0, knit: 1, knitV: 0 };
+    let shape = null;
+
+    function computeShape() {
+        const shut = SHUT;
+        const air = Math.max(gap, 2);
+        const lens = shut * LENS;
+        const inset = shut * TEXT_INSET;
+        const tail = inset * 0.7;
+        const fits = shut + air + Math.max(shut, wordW + inset + tail);
+        const openW = Math.max(Math.min(Math.max(WIDE, fits), MAX_OPEN), shut * 2 + air);
+        const frameW = openW + FRAME_X * 2;
+        const frameH = shut + FRAME_Y * 2;
+        const r = Math.max(0, shut / 2 - 0.5);
+        const snap = air * (0.35 + (stretch / 100) * 0.6);
+        const left = shut / 2 - openW / 2;
+        const right = openW / 2 - shut / 2;
+        const barLeft = shut + air;
+
+        shape = { shut, body: shut / 2 - 0.5, r, left, right, gap: air, pitch: shut + air, snap, meet: snap * 0.6, openW, frameW, frameH, barLeft, lens, inset, tail };
+
+        const availW = mount.clientWidth || frameW;
+        fit = Math.min(1, availW / frameW);
+
+        frameEl.style.width = `${Math.ceil(frameW)}px`;
+        frameEl.style.height = `${Math.ceil(frameH)}px`;
+        stageEl.style.transform = `scale(${fit})`;
+
+        svgEl.setAttribute("viewBox", `${-frameW / 2} ${-frameH / 2} ${frameW} ${frameH}`);
+        svgEl.style.width = `${frameW}px`;
+        svgEl.style.height = `${frameH}px`;
+        svgEl.style.marginLeft = `${-frameW / 2}px`;
+        svgEl.style.marginTop = `${-frameH / 2}px`;
+
+        lensGlyphEl.setAttribute("transform", `translate(${-lens / 2} ${-lens / 2}) scale(${lens / 18})`);
+
+        fieldEl.style.left = `calc(50% - ${openW / 2}px + ${barLeft}px)`;
+        fieldEl.style.width = `${openW - barLeft}px`;
+        fieldEl.style.height = `${shut}px`;
+        fieldEl.style.marginTop = `${-shut / 2}px`;
+        fieldEl.style.padding = `0 ${tail}px 0 ${inset}px`;
+
+        hitBtn.style.width = `${shut}px`;
+        hitBtn.style.height = `${shut}px`;
+        hitBtn.style.marginTop = `${-shut / 2}px`;
+        hitBtn.style.borderRadius = `${r + 0.5}px`;
+        hitBtn.style.left = `calc(50% - ${shut / 2}px + ${open ? left : 0}px)`;
+    }
+
+    const pitchAt = (p, g) => {
+        const q = Math.max(0, (p - WAIST_FROM) / (1 - WAIST_FROM));
+        return g.pitch * q * q;
+    };
+    const gapAt = (p, g) => pitchAt(p, g) - g.shut;
+
+    function outline(state, g) {
+        const { r, body } = g;
+        const flat = body - r;
+        const a = g.left * state.p;
+        const b = a + pitchAt(state.p, g);
+        const c = Math.max(b, g.right * state.p);
+        const A = a + flat;
+        const B = b - flat;
+        const mid = (A + B) / 2;
+
+        let phi;
+        let waist = 0;
+        let shrink = 1;
+        if (state.joined) {
+            const t = clamp((B - A) / (2 * r + 1 + g.snap), 0, 1);
+            const e = 1 - (1 - t) * state.knit;
+            const half = Math.max(0, B - A) / 2;
+            phi = Math.max(lerp(Math.PI / 2, NECK_ANGLE, e), r > 0 ? Math.acos(Math.min(1, (half * 0.62) / r)) : 0);
+            const cross = half < r ? Math.sqrt(r * r - half * half) : 0;
+            const seam = cross * (1 + flat / Math.max(r, 1));
+            const fillRatio = FILLET * Math.sqrt(cross / Math.max(r, 1));
+            waist = Math.max(
+                seam + (flat + r * Math.sin(phi) - seam) * fillRatio,
+                THREAD + (body - THREAD) * Math.pow(1 - e * e, NECK_THIN)
+            );
+        } else {
+            shrink = Math.min(1, Math.abs(state.tip) / (g.snap / 2));
+            phi = NECK_ANGLE * Math.sqrt(shrink);
+        }
+
+        const sin = Math.sin(phi);
+        const cos = Math.cos(phi);
+        const px = r * cos;
+        const py = flat + r * sin;
+        const reach = state.joined ? mid : a + body + state.tip;
+        const run = Math.max(0, reach - A - px);
+        const end = state.joined ? waist : THREAD;
+        let pull = Math.max(0, Math.min((run * 0.6) / Math.max(sin, 0.05), (py - end) / Math.max(cos, 0.001)));
+        const arc = (4 / 3) * Math.tan(phi / 2) * r;
+        if (!state.joined) pull = lerp(arc, pull, shrink);
+        const x1 = A + px + pull * sin;
+        const y1 = py - pull * cos;
+
+        const arcTo = `A${n(r)} ${n(r)} 0 0 1 `;
+        const head = `M${n(a - body)} ${n(flat)}V${n(-flat)}${arcTo}${n(a - flat)} ${n(-body)}H${n(A)}${arcTo}${n(A + px)} ${n(-py)}`;
+        const foot = `${arcTo}${n(A)} ${n(body)}H${n(a - flat)}${arcTo}${n(a - body)} ${n(flat)}Z`;
+        const bar = `${arcTo}${n(B)} ${n(-body)}H${n(c + flat)}${arcTo}${n(c + body)} ${n(-flat)}V${n(flat)}${arcTo}${n(c + flat)} ${n(body)}H${n(B)}${arcTo}${n(B - px)} ${n(py)}`;
+        const mx = (x) => n(A + B - x);
+
+        if (state.joined) {
+            const x2 = mid - run * 0.5;
+            const top = `C${n(x1)} ${n(-y1)} ${n(x2)} ${n(-waist)} ${n(mid)} ${n(-waist)}C${mx(x2)} ${n(-waist)} ${mx(x1)} ${n(-y1)} ${n(B - px)} ${n(-py)}`;
+            const under = `C${mx(x1)} ${n(y1)} ${mx(x2)} ${n(waist)} ${n(mid)} ${n(waist)}C${n(x2)} ${n(waist)} ${n(x1)} ${n(y1)} ${n(A + px)} ${n(py)}`;
+            return head + top + bar + under + foot;
+        }
+
+        const round = lerp(arc, THREAD, shrink);
+        const tipA = a + body + state.tip;
+        const tipB = b - body - state.tip;
+        const x2 = tipA - run * 0.5 * shrink;
+        return (
+            `${head}C${n(x1)} ${n(-y1)} ${n(x2)} ${n(-round)} ${n(tipA)} 0C${n(x2)} ${n(round)} ${n(x1)} ${n(y1)} ${n(A + px)} ${n(py)}${foot}` +
+            `M${n(tipB)} 0C${mx(x2)} ${n(-round)} ${mx(x1)} ${n(-y1)} ${n(B - px)} ${n(-py)}${bar}C${mx(x1)} ${n(y1)} ${mx(x2)} ${n(round)} ${n(tipB)} 0Z`
+        );
+    }
+
+    function advance(state, g, isOpen, h) {
+        state.aim += ((isOpen ? 1 : 0) - state.aim) * Math.min(1, (isOpen ? AIM_OPEN : AIM_CLOSE) * h);
+        state.v += (state.aim - state.p) * stiff * h - state.v * drag * h;
+        state.p += state.v * h;
+        const curGap = gapAt(state.p, g);
+        if (state.joined) {
+            state.knitV += (1 - state.knit) * KNIT_W * KNIT_W * h - state.knitV * 2 * KNIT_W * h;
+            state.knit += state.knitV * h;
+            if (isOpen && curGap >= g.snap) {
+                state.joined = false;
+                state.tip = g.snap / 2;
+                state.tipV = 0;
+            }
+            return;
+        }
+        const want = isOpen ? 0 : (clamp((g.gap - curGap) / (g.gap - g.meet), 0, 1) * g.meet) / 2;
+        state.tipV += (want - state.tip) * TIP_W * TIP_W * h - state.tipV * 2 * TIP_Z * TIP_W * h;
+        state.tip += state.tipV * h;
+        if (!isOpen && curGap <= 2 * Math.max(state.tip, 0) + 0.25) {
+            state.joined = true;
+            state.knit = 0;
+            state.knitV = 0;
+        }
+    }
+
+    const settled = (state, isOpen) =>
+        Math.abs((isOpen ? 1 : 0) - state.aim) < 0.0004 &&
+        Math.abs(state.aim - state.p) < 0.0004 &&
+        Math.abs(state.v) < 0.004 &&
+        (state.joined ? state.knit > 0.999 : Math.abs(state.tip) < 0.02 && Math.abs(state.tipV) < 0.4);
+
+    function applyTransforms() {
+        const skinT = `${!open ? `translate(${(lean.x * 0.35).toFixed(2)}px, ${(lean.y * 0.35).toFixed(2)}px)` : ""} scale(${press ? 0.92 : 1})`;
+        const lensT = `translate(${(open ? 0 : lean.x).toFixed(2)}px, ${(open ? 0 : lean.y).toFixed(2)}px)`;
+        skinEl.style.transform = skinT.trim();
+        lensLeanEl.style.transform = lensT;
+    }
+
+    function paint() {
+        const d = outline(s, shape);
+        const paths = skinsEl.children;
+        for (let i = 0; i < paths.length; i++) paths[i].setAttribute("d", d);
+        lensAtEl.setAttribute("transform", `translate(${n(shape.left * s.p)} 0)`);
+        const say = sayAt(s.p);
+        fieldEl.style.setProperty("--say", say.toFixed(3));
+        fieldEl.style.caretColor = say > 0.5 ? "" : "transparent";
+    }
+
+    function runSpring() {
+        if (rafAnim) cancelAnimationFrame(rafAnim);
+        if (still) {
+            s.p = s.aim = open ? 1 : 0;
+            s.v = 0;
+            s.joined = !open;
+            s.tip = 0;
+            s.tipV = 0;
+            s.knit = 1;
+            s.knitV = 0;
+            paint();
+            return;
+        }
+        let prev = 0;
+        let bank = 0;
+        const tick = (t) => {
+            bank += prev ? Math.min((t - prev) / 1000, 1 / 20) : 1 / 60;
+            prev = t;
+            while (bank >= STEP) {
+                advance(s, shape, open, STEP);
+                bank -= STEP;
+            }
+            const done = settled(s, open);
+            if (done) {
+                s.p = s.aim = open ? 1 : 0;
+                s.v = 0;
+                s.tip = 0;
+                s.tipV = 0;
+                s.knit = 1;
+            }
+            paint();
+            rafAnim = done ? 0 : requestAnimationFrame(tick);
+        };
+        rafAnim = requestAnimationFrame(tick);
+    }
+
+    function setOpenState(nextOpen) {
+        if (open === nextOpen) return;
+        open = nextOpen;
+        if (open) lean = { x: 0, y: 0 };
+        applyTransforms();
+        fieldEl.tabIndex = open ? 0 : -1;
+        fieldEl.style.opacity = open ? "1" : "0";
+        fieldEl.style.pointerEvents = open ? "auto" : "none";
+        hitBtn.setAttribute("aria-label", open ? "Search" : "Open search");
+        hitBtn.style.left = `calc(50% - ${shape.shut / 2}px + ${open ? shape.left : 0}px)`;
+        runSpring();
+    }
+
+    function startOpen() {
+        if (open) return;
+        press = true;
+        applyTransforms();
+        window.clearTimeout(beatTimer);
+        beatTimer = window.setTimeout(() => {
+            press = false;
+            setOpenState(true);
+            fieldEl.focus();
+        }, still ? 0 : 90);
+    }
+
+    hitBtn.addEventListener("mousedown", (e) => {
+        if (open) e.preventDefault();
+    });
+
+    hitBtn.addEventListener("click", () => {
+        if (!open) {
+            startOpen();
+            return;
+        }
+        const q = fieldEl.value.trim();
+        if (q) {
+            onQueryChange(q);
+            fieldEl.blur();
+            return;
+        }
+        setOpenState(false);
+        fieldEl.blur();
+    });
+
+    fieldEl.addEventListener("input", () => {
+        onQueryChange(fieldEl.value);
+        lensGlyphEl.style.strokeWidth = "2.4";
+        window.clearTimeout(restTimer);
+        restTimer = window.setTimeout(() => {
+            lensGlyphEl.style.strokeWidth = "2";
+        }, 340);
+    });
+
+    fieldEl.addEventListener("blur", () => {
+        if (!fieldEl.value.trim()) setOpenState(false);
+    });
+
+    fieldEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && fieldEl.value.trim()) {
+            onQueryChange(fieldEl.value.trim());
+            fieldEl.blur();
+            return;
+        }
+        if (e.key !== "Escape") return;
+        e.preventDefault();
+        fieldEl.value = "";
+        onQueryChange("");
+        setOpenState(false);
+        fieldEl.blur();
+    });
+
+    // Magnetic pointer attraction while shut
+    let leanRaf = 0;
+    let ptrX = 0;
+    let ptrY = 0;
+    const publishLean = () => {
+        leanRaf = 0;
+        if (open || still) return;
+        const b = frameEl.getBoundingClientRect();
+        const k = b.width / (frameEl.offsetWidth || b.width) || 1;
+        const dx = (ptrX - (b.left + b.width * 0.5)) / (k * fit);
+        const dy = (ptrY - (b.top + b.height * 0.5)) / (k * fit);
+        const d = Math.hypot(dx, dy);
+        const R = 110;
+        if (d > R) {
+            if (lean.x || lean.y) {
+                lean = { x: 0, y: 0 };
+                applyTransforms();
+            }
+            return;
+        }
+        const pull = Math.pow(1 - d / R, 1.4) * (2 + (give / 100) * 5);
+        lean = { x: (dx / (d || 1)) * pull, y: (dy / (d || 1)) * pull };
+        applyTransforms();
+    };
+
+    document.addEventListener("pointermove", (e) => {
+        if (open || still) return;
+        ptrX = e.clientX;
+        ptrY = e.clientY;
+        if (!leanRaf) leanRaf = requestAnimationFrame(publishLean);
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+        if (open || still) return;
+        ptrX = ptrY = -1e6;
+        if (!leanRaf) leanRaf = requestAnimationFrame(publishLean);
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+        const roFrame = new ResizeObserver(() => {
+            computeShape();
+            paint();
+        });
+        roFrame.observe(mount);
+        const roRuler = new ResizeObserver(() => {
+            wordW = Math.ceil(rulerEl.offsetWidth) + 2;
+            computeShape();
+            paint();
+        });
+        roRuler.observe(rulerEl);
+    }
+
+    computeShape();
+    paint();
 }
 
 

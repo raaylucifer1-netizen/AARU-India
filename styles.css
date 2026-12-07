@@ -1488,37 +1488,114 @@ section[id] {
     border-radius: 999px;
 }
 
-.taxonomy-search-wrap {
+.taxonomy-gooey-mount {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-width: 280px;
-    flex: 0 1 360px;
-    background: #08080a;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    padding: 9px 16px;
-    color: var(--strip);
-    transition: border-color 0.2s ease;
+    justify-content: flex-end;
+    flex: 1 1 320px;
+    max-width: 100%;
+    min-height: 72px;
 }
 
-.taxonomy-search-wrap:focus-within {
-    border-color: #ffffff;
-    color: var(--ink);
-}
-
-.taxonomy-search-wrap input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--ink);
+.sek-frame {
+    position: relative;
+    max-width: 100%;
+    flex-shrink: 0;
     font-family: var(--font-sans);
-    font-size: 0.88rem;
 }
 
-.taxonomy-search-wrap input::placeholder {
-    color: var(--text-dim);
+.sek-ruler {
+    position: absolute;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    white-space: pre;
+    pointer-events: none;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14.5px;
+    letter-spacing: normal;
+}
+
+.sek-stage {
+    position: absolute;
+    inset: 0;
+}
+
+.sek-skin {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.16s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.sek-svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    overflow: visible;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)) drop-shadow(0 8px 8px rgba(0, 0, 0, 0.2));
+    pointer-events: none;
+}
+
+.sek-ring {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.sek-skin:focus-within .sek-ring {
+    opacity: 0.32;
+}
+
+#gooeyLensLean {
+    transition: transform 0.18s ease-out;
+}
+
+#gooeyLensGlyph {
+    transition: stroke-width 0.12s ease;
+}
+
+.sek-field {
+    --say: 0;
+    --soft: rgba(255, 255, 255, 0.42);
+    position: absolute;
+    top: 50%;
+    box-sizing: border-box;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14.5px;
+    color: #f7f7f7;
+    caret-color: transparent;
+    opacity: 0;
+    transition: opacity 0.15s;
+    pointer-events: none;
+}
+
+.sek-field::placeholder {
+    color: var(--soft);
+    opacity: var(--say);
+}
+
+.sek-hit {
+    position: absolute;
+    top: 50%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.sek-hit:focus-visible {
+    outline: none;
+}
+
+@media (max-width: 720px) {
+    .taxonomy-gooey-mount {
+        justify-content: center;
+        flex: 1 1 100%;
+    }
 }
 
 /* Static Background Sector Grid (Zero Layout Shift) */

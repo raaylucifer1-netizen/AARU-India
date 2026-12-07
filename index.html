@@ -515,14 +515,33 @@
                         <span class="taxonomy-toolbar-badge">AARU LAYER 1 • 23 INDUSTRIAL SECTORS</span>
                         <span class="taxonomy-toolbar-count" id="sectorMatrixCount">23 / 23 Sectors</span>
                     </div>
-                    <div class="taxonomy-search-wrap">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                        <input type="search" id="taxonomySearchInput"
-                            placeholder="Search any sector, sub-sector, or product..." aria-label="Search taxonomy">
+                    <div class="taxonomy-gooey-mount" id="taxonomyGooeyMount">
+                        <div class="sek-frame" id="gooeySearchFrame">
+                            <span class="sek-ruler" id="gooeySearchRuler" aria-hidden="true">Search any sector, sub-sector, or product...</span>
+                            <div class="sek-stage" id="gooeySearchStage">
+                                <div class="sek-skin" id="gooeySearchSkin">
+                                    <svg class="sek-svg" id="gooeySearchSvg" aria-hidden="true">
+                                        <g id="gooeySkins" stroke-linejoin="round">
+                                            <path class="sek-ring" fill="none" stroke="#f7f7f7" stroke-width="5"></path>
+                                            <path class="sek-fill" fill="#1c1c1e" stroke="#1c1c1e" stroke-width="1"></path>
+                                            <path class="sek-border" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"></path>
+                                        </g>
+                                        <g id="gooeyLensAt">
+                                            <g id="gooeyLensLean">
+                                                <g id="gooeyLensGlyph" fill="none" stroke="#f7f7f7" stroke-width="2" stroke-linecap="round">
+                                                    <circle cx="7.6" cy="7.6" r="5.4"></circle>
+                                                    <path d="M11.6 11.6 L15.4 15.4"></path>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                    <input type="text" id="taxonomySearchInput" class="sek-field"
+                                        placeholder="Search any sector, sub-sector, or product..."
+                                        aria-label="Search taxonomy" tabindex="-1" autocomplete="off" spellcheck="false">
+                                    <button type="button" id="gooeySearchBtn" class="sek-hit" aria-label="Open search"></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
